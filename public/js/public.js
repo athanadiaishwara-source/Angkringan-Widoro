@@ -226,7 +226,7 @@ const PublicApp = {
             <!-- 1. Restoran & Kuliner -->
             <div class="experience-card">
               <div class="experience-img-wrap">
-                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80" alt="Pengalaman Kuliner Angkringan Widoro" class="experience-img">
+                <img src="/images/menu-udang-asam-manis.jpg" alt="Pengalaman Kuliner Angkringan Widoro" class="experience-img">
                 <span class="experience-overlay-badge">Kuliner Otentik</span>
               </div>
               <div class="experience-body">
@@ -244,7 +244,7 @@ const PublicApp = {
             <!-- 2. Wedding & Special Events -->
             <div class="experience-card">
               <div class="experience-img-wrap">
-                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Wedding Venue Joglo Angkringan Widoro" class="experience-img">
+                <img src="/images/wedding-couple-joglo.jpg" alt="Wedding Venue Joglo Angkringan Widoro" class="experience-img" style="object-position: center 20%;">
                 <span class="experience-overlay-badge">Venue & Perayaan</span>
               </div>
               <div class="experience-body">
@@ -275,7 +275,7 @@ const PublicApp = {
             ${signatureMenus.slice(0, 4).map(item => `
               <div class="menu-card">
                 <div class="menu-img-wrap">
-                  <img src="${item.image_url || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80'}" alt="${item.name}" class="menu-img">
+                  <img src="${item.image_url || '/images/menu-cumi-asam-manis.jpg'}" alt="${item.name}" class="menu-img">
                   ${item.is_signature ? '<span class="badge-signature">Menu Ikonik</span>' : ''}
                 </div>
                 <div class="menu-body">
@@ -325,7 +325,7 @@ const PublicApp = {
               <a href="/wedding-venue" class="btn btn-secondary">Pelajari Paket & Kirim Inquiry &rarr;</a>
             </div>
             <div style="position: relative;">
-              <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80" alt="Joglo Wedding Venue" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-xl); border: 2px solid var(--color-natural-wood);">
+              <img src="/images/wedding-pelaminan-garden.jpg" alt="Joglo Wedding Venue" style="width: 100%; max-height: 460px; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow-xl); border: 2px solid var(--color-natural-wood);">
             </div>
           </div>
         </div>
@@ -463,7 +463,7 @@ const PublicApp = {
           </div>
 
           <div style="margin-bottom: var(--spacing-2xl); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-heritage);">
-            <img src="https://images.unsplash.com/photo-1541971875076-8f970d573be6?auto=format&fit=crop&w=1200&q=80" alt="Bangunan Joglo Angkringan Widoro" style="width: 100%; height: 380px; object-fit: cover;">
+            <img src="/images/wedding-couple-joglo.jpg" alt="Bangunan Joglo Angkringan Widoro" style="width: 100%; height: 380px; object-fit: cover; object-position: center 20%;">
           </div>
 
           <div style="font-size: 1.05rem; line-height: 1.8; color: var(--color-charcoal); margin-bottom: var(--spacing-3xl);">
@@ -608,7 +608,7 @@ const PublicApp = {
     return items.map(item => `
       <div class="menu-card">
         <div class="menu-img-wrap">
-          <img src="${item.image_url || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80'}" alt="${item.name}" class="menu-img" loading="lazy">
+          <img src="${item.image_url || '/images/menu-cumi-asam-manis.jpg'}" alt="${item.name}" class="menu-img" loading="lazy">
           ${item.is_signature ? '<span class="badge-signature">Menu Ikonik</span>' : ''}
         </div>
         <div class="menu-body">
@@ -671,7 +671,7 @@ const PublicApp = {
 
             <div>
               <div style="border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-xl);">
-                <img src="${venue.hero_image || 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=80'}" alt="Widoro Wedding Venue" style="width: 100%; height: 420px; object-fit: cover;">
+                <img src="${venue.hero_image || '/images/wedding-pelaminan-garden.jpg'}" alt="Widoro Wedding Venue" style="width: 100%; height: 420px; object-fit: cover;">
               </div>
             </div>
           </div>

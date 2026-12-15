@@ -158,6 +158,30 @@ function runSeed() {
     const menuItems = [
       {
         category_id: 1,
+        name: 'Udang Asam Manis',
+        slug: 'udang-asam-manis',
+        description: 'Udang segar pilihan dimasak dengan saus asam manis gurih berpadu irisan bawang bombai dan pelengkap selada serta mentimun segar.',
+        price: 0,
+        price_confirmed: 0,
+        image_url: '/images/menu-udang-asam-manis.jpg',
+        is_signature: 1,
+        is_published: 1,
+        display_order: 1
+      },
+      {
+        category_id: 1,
+        name: 'Cumi Asam Manis',
+        slug: 'cumi-asam-manis',
+        description: 'Potongan cumi empuk berbalut saus asam manis kaya rasa khas dapur Angkringan Widoro, disajikan hangat bersama lalapan segar.',
+        price: 0,
+        price_confirmed: 0,
+        image_url: '/images/menu-cumi-asam-manis.jpg',
+        is_signature: 1,
+        is_published: 1,
+        display_order: 2
+      },
+      {
+        category_id: 1,
         name: 'Soto Kerbau Widoro (Signature)',
         slug: 'soto-kerbau-widoro',
         description: 'Menu andalan legendaris yang pernah menjadi sorotan media kuliner! Daging kerbau empuk tanpa prengus dipadu kaldu rempah kuning gurih bening, tauge renyah, bihun, seledri, dan bawang goreng harum.',
@@ -166,7 +190,7 @@ function runSeed() {
         image_url: 'https://images.unsplash.com/photo-1572656631137-7935297eff55?auto=format&fit=crop&w=800&q=80',
         is_signature: 1,
         is_published: 1,
-        display_order: 1
+        display_order: 3
       },
       {
         category_id: 1,
@@ -378,7 +402,7 @@ function runSeed() {
       600,
       'Bangunan Joglo utama kayu jati bertiang sokoguru megah dengan ventilasi terbuka yang teduh, sangat anggun untuk pelaminan tradisi maupun modern rustic.',
       'Halaman kebon rumput alami seluas lebih dari 1.500 m2 dengan kanopi pepohonan rindang dan instalasi tata lampu temaram romantis untuk resepsi malam hari.',
-      'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1600&q=80'
+      '/images/wedding-pelaminan-garden.jpg'
     );
     console.log('🏛️ Informasi venue pernikahan berhasil dibuat.');
   }
@@ -509,85 +533,58 @@ function runSeed() {
   if (checkGal.count === 0) {
     const galleryItems = [
       {
-        title: 'Megahnya Bangunan Joglo Utama Kayu Jati',
-        category: 'interior',
-        image_url: 'https://images.unsplash.com/photo-1541971875076-8f970d573be6?auto=format&fit=crop&w=1200&q=80',
-        description: 'Struktur kayu jati ukir tradisional dengan tiang sokoguru kokoh yang menghadirkan aura wibawa dan ketenangan masa silam.',
+        title: 'Prosesi Pernikahan Adat Jawa di Kebon & Joglo',
+        category: 'wedding',
+        image_url: '/images/wedding-akad-joglo.jpg',
+        description: 'Momen sakral akad dan panggih pernikahan adat Jawa di pelataran kebon asri dengan latar arsitektur Joglo Angkringan Widoro.',
         is_featured: 1,
         is_published: 1,
         display_order: 1
       },
       {
-        title: 'Soto Kerbau Widoro Kuah Rempah Legendaris',
-        category: 'food',
-        image_url: 'https://images.unsplash.com/photo-1572656631137-7935297eff55?auto=format&fit=crop&w=1200&q=80',
-        description: 'Menu ikonik khas Angkringan Widoro dengan irisan daging kerbau empuk bertabur bawang goreng dan kuah kaldu rempah hangat.',
+        title: 'Pelaminan Garden Wedding Kebon Widoro',
+        category: 'wedding',
+        image_url: '/images/wedding-pelaminan-garden.jpg',
+        description: 'Pelaminan outdoor berlatar rimbunnya pepohonan kebon dengan sofa putih dan rangkaian bunga pastel yang anggun.',
         is_featured: 1,
         is_published: 1,
         display_order: 2
       },
       {
-        title: 'Suasana Nyaman "Nguliner Neng Kebon"',
-        category: 'atmosphere',
-        image_url: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80',
-        description: 'Meja-meja kayu alami di bawah kanopi pepohonan rindang, tempat santap santai bersama keluarga dan rekan sejawat.',
+        title: 'Gerbang Dekorasi Garden Wedding',
+        category: 'venue',
+        image_url: '/images/wedding-garden-gate.jpg',
+        description: 'Welcome gate pernikahan outdoor bernuansa putih dan floral segar di jalur taman batu alam Angkringan Widoro.',
         is_featured: 1,
         is_published: 1,
         display_order: 3
       },
       {
-        title: 'Dekorasi Pelaminan Romantis di Area Joglo',
+        title: 'Potret Pengantin di Pelataran Joglo & Kebon',
         category: 'wedding',
-        image_url: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80',
-        description: 'Sentuhan bunga-bunga segar putih pastel berpadu hangat dengan serat kayu jati Joglo menghadirkan kesan agung dan sakral.',
+        image_url: '/images/wedding-couple-joglo.jpg',
+        description: 'Suasana hangat perayaan pernikahan dengan juntaian kain putih di bawah pepohonan dan bangunan Joglo kayu.',
         is_featured: 1,
         is_published: 1,
         display_order: 4
       },
       {
-        title: 'Tata Lampu Fairy Lights Kebon di Malam Hari',
-        category: 'venue',
-        image_url: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1200&q=80',
-        description: 'Pemandangan magis pesta kebon malam hari dihiasi kilau lampu temaram di antara dahan pepohonan.',
+        title: 'Udang Asam Manis Spesial Angkringan Widoro',
+        category: 'food',
+        image_url: '/images/menu-udang-asam-manis.jpg',
+        description: 'Sajian Udang Asam Manis hangat di meja kayu berlatar keasrian kebon hijau Angkringan Widoro.',
         is_featured: 1,
         is_published: 1,
         display_order: 5
       },
       {
-        title: 'Pilihan Sate-Satean Angkringan Komplit',
+        title: 'Cumi Asam Manis Spesial Angkringan Widoro',
         category: 'food',
-        image_url: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=80',
-        description: 'Sate telur puyuh, sate usus, dan sate kulit ayam dengan bumbu kecap rempah bacem manis legit.',
-        is_featured: 0,
+        image_url: '/images/menu-cumi-asam-manis.jpg',
+        description: 'Sajian Cumi Asam Manis gurih menggugah selera yang dinikmati santai dengan konsep Nguliner Neng Kebon.',
+        is_featured: 1,
         is_published: 1,
         display_order: 6
-      },
-      {
-        title: 'Resepsi Outdoor Syahdu di Halaman Rumput',
-        category: 'wedding',
-        image_url: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80',
-        description: 'Perayaan pernikahan berkonsep garden party yang leluasa, sejuk, dan akrab bagi para tamu undangan.',
-        is_featured: 0,
-        is_published: 1,
-        display_order: 7
-      },
-      {
-        title: 'Wedang Uwuh Hangat Khas Tradisi Kraton',
-        category: 'food',
-        image_url: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=1200&q=80',
-        description: 'Minuman seduhan rempah komplit dengan rona merah kayu secang dan gula batu alami penghangat badan.',
-        is_featured: 0,
-        is_published: 1,
-        display_order: 8
-      },
-      {
-        title: 'Detail Ukiran Jepara pada Tiang Sokoguru',
-        category: 'interior',
-        image_url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
-        description: 'Keindahan seni kriya kayu warisan leluhur yang dirawat dengan penuh ketelitian dan cinta estetika.',
-        is_featured: 0,
-        is_published: 1,
-        display_order: 9
       }
     ];
 

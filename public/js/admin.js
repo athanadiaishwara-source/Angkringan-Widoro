@@ -514,7 +514,7 @@ const AdminApp = {
     return items.map(it => `
       <tr>
         <td>
-          <img src="${it.image_url || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=100&q=80'}" class="table-thumb" alt="${it.name}">
+          <img src="${it.image_url || '/images/menu-cumi-asam-manis.jpg'}" class="table-thumb" alt="${it.name}">
         </td>
         <td>
           <strong>${it.name}</strong><br>
