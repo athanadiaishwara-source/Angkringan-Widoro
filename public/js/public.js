@@ -10,6 +10,7 @@ const PublicApp = {
   init() {
     this.setupNavigation();
     this.setupLightbox();
+    this.syncGlobalContact();
     this.renderPage(this.currentPath);
 
     // Handle browser back/forward buttons
@@ -17,6 +18,46 @@ const PublicApp = {
       this.currentPath = window.location.pathname;
       this.renderPage(this.currentPath);
     });
+  },
+
+  formatWaNumber(raw) {
+    let digits = String(raw || '6282324245540').replace(/\D/g, '');
+    if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+    else if (!digits.startsWith('62')) digits = '62' + digits;
+    return digits;
+  },
+
+  formatWaDisplay(raw) {
+    const digits = this.formatWaNumber(raw);
+    const local = digits.startsWith('62') ? digits.slice(2) : digits;
+    if (local.length >= 10) {
+      return `+62 ${local.slice(0, 3)}-${local.slice(3, 7)}-${local.slice(7)}`;
+    }
+    return `+62 ${local}`;
+  },
+
+  async syncGlobalContact() {
+    try {
+      const content = await API.get('/content');
+      const meta = (content.contact_info && content.contact_info.metadata) || {};
+      const waNum = this.formatWaNumber(meta.whatsapp || '6282324245540');
+      const waDisplay = meta.whatsapp_display || this.formatWaDisplay(waNum);
+      this.cachedData.contactMeta = { ...meta, waNum, waDisplay };
+
+      const footerWaDisp = document.getElementById('footer-whatsapp-display');
+      const footerIgDisp = document.getElementById('footer-instagram-display');
+      const footerWaLink = document.getElementById('footer-whatsapp-link');
+      const floatingWaLink = document.getElementById('floating-whatsapp-link');
+
+      if (footerWaDisp) footerWaDisp.textContent = waDisplay;
+      if (footerIgDisp && meta.instagram) footerIgDisp.textContent = meta.instagram;
+      if (footerWaLink) {
+        footerWaLink.href = `https://wa.me/${waNum}?text=${encodeURIComponent('Halo Angkringan Widoro, saya ingin bertanya')}`;
+      }
+      if (floatingWaLink) {
+        floatingWaLink.href = `https://wa.me/${waNum}?text=${encodeURIComponent('Halo Angkringan Widoro, saya ingin reservasi atau konsultasi venue')}`;
+      }
+    } catch (e) {}
   },
 
   setupNavigation() {
@@ -139,6 +180,9 @@ const PublicApp = {
 
     const hero = content.hero || {};
     const heroMeta = hero.metadata || {};
+    const contactMeta = (content.contact_info && content.contact_info.metadata) || {};
+    const waNum = this.formatWaNumber(contactMeta.whatsapp || '6282324245540');
+    const waDisplay = contactMeta.whatsapp_display || this.formatWaDisplay(waNum);
     const signatureMenus = menuRes.data || [];
     const packages = packagesRes.data || [];
     const galleryItems = galleryRes.data || [];
@@ -378,8 +422,8 @@ const PublicApp = {
                 <div>
                   <h4 class="contact-item-title font-serif">WhatsApp Reservasi & Pertanyaan</h4>
                   <p class="contact-item-text">
-                    <a href="https://wa.me/6281234567890?text=Halo%20Angkringan%20Widoro,%20saya%20ingin%20bertanya%20informasi%20menu%20dan%20venue" target="_blank" class="btn btn-whatsapp" style="margin-top: 8px; display: inline-flex; padding: 8px 18px; font-size: 0.88rem;">
-                      Chat via WhatsApp (+62 812-3456-7890)
+                    <a href="https://wa.me/${waNum}?text=Halo%20Angkringan%20Widoro,%20saya%20ingin%20bertanya%20informasi%20menu%20dan%20venue" target="_blank" class="btn btn-whatsapp" style="margin-top: 8px; display: inline-flex; padding: 8px 18px; font-size: 0.88rem;">
+                      Chat via WhatsApp (${waDisplay})
                     </a>
                   </p>
                 </div>
@@ -596,6 +640,7 @@ const PublicApp = {
     const packages = packagesRes.data || [];
     const facilities = facilitiesRes.data || [];
     const weddingPhotos = galleryRes.data || [];
+    const waNum = (this.cachedData.contactMeta && this.cachedData.contactMeta.waNum) || '6282324245540';
 
     container.innerHTML = `
       <!-- VENUE HERO -->
@@ -741,7 +786,7 @@ const PublicApp = {
                 </div>
                 <div class="form-group">
                   <label class="form-label">Nomor WhatsApp Aktif <span class="req">*</span></label>
-                  <input type="tel" name="whatsapp" class="form-control" placeholder="Contoh: 081234567890" required>
+                  <input type="tel" name="whatsapp" class="form-control" placeholder="Contoh: 082324245540" required>
                   <div class="form-note">Pengelola akan menghubungi Anda via WhatsApp ini.</div>
                 </div>
               </div>
@@ -791,7 +836,7 @@ const PublicApp = {
 
             <div style="text-align: center; margin-top: var(--spacing-lg); font-size: 0.9rem; color: var(--color-charcoal-muted);">
               Atau ingin konsultasi langsung via WhatsApp? 
-              <a href="https://wa.me/6281234567890?text=Halo%20Pengelola%20Angkringan%20Widoro,%20saya%20ingin%20konsultasi%20mengenai%20Wedding%20Venue%20dan%20Paket%20Acara" target="_blank" style="color: #25D366; font-weight: 700; text-decoration: underline;">
+              <a href="https://wa.me/${waNum}?text=Halo%20Pengelola%20Angkringan%20Widoro,%20saya%20ingin%20konsultasi%20mengenai%20Wedding%20Venue%20dan%20Paket%20Acara" target="_blank" style="color: #25D366; font-weight: 700; text-decoration: underline;">
                 Klik di Sini untuk Chat WA
               </a>
             </div>
@@ -915,6 +960,13 @@ const PublicApp = {
   async renderContact(container) {
     document.title = 'Kontak & Lokasi — Angkringan Widoro';
 
+    if (!this.cachedData.contactMeta) {
+      await this.syncGlobalContact();
+    }
+    const contactMeta = this.cachedData.contactMeta || {};
+    const waNum = contactMeta.waNum || '6282324245540';
+    const waDisplay = contactMeta.waDisplay || '+62 823-2424-5540';
+
     container.innerHTML = `
       <section class="section" style="padding-top: var(--spacing-3xl);">
         <div class="container">
@@ -972,8 +1024,8 @@ const PublicApp = {
                 <div>
                   <h4 class="contact-item-title font-serif">WhatsApp Langsung</h4>
                   <p class="contact-item-text">
-                    <a href="https://wa.me/6281234567890?text=Halo%20Angkringan%20Widoro,%20saya%20ingin%20bertanya" target="_blank" class="btn btn-whatsapp" style="margin-top: 6px; padding: 10px 20px;">
-                      Kirim Pesan WhatsApp (+62 812-3456-7890)
+                    <a href="https://wa.me/${waNum}?text=Halo%20Angkringan%20Widoro,%20saya%20ingin%20bertanya" target="_blank" class="btn btn-whatsapp" style="margin-top: 6px; padding: 10px 20px;">
+                      Kirim Pesan WhatsApp (${waDisplay})
                     </a>
                   </p>
                 </div>

@@ -1600,10 +1600,19 @@ const AdminApp = {
     container.querySelector('#cms-contact-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const f = new FormData(e.target);
+      let rawWa = String(f.get('whatsapp') || '').replace(/\D/g, '');
+      if (rawWa.startsWith('0')) rawWa = '62' + rawWa.slice(1);
+      else if (rawWa && !rawWa.startsWith('62')) rawWa = '62' + rawWa;
+      const localWa = rawWa.startsWith('62') ? rawWa.slice(2) : rawWa;
+      const waDisplay = localWa.length >= 10
+        ? `+62 ${localWa.slice(0, 3)}-${localWa.slice(3, 7)}-${localWa.slice(7)}`
+        : (rawWa ? `+${rawWa}` : '');
+
       const newMeta = {
         ...(contact.metadata || {}),
         address: f.get('address'),
-        whatsapp: f.get('whatsapp'),
+        whatsapp: rawWa || f.get('whatsapp'),
+        whatsapp_display: waDisplay,
         instagram: f.get('instagram'),
         operating_hours_weekdays: f.get('hours_weekdays'),
         operating_hours_weekends: f.get('hours_weekends')
