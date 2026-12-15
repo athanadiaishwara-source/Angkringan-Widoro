@@ -92,13 +92,13 @@ function runSeed() {
     },
     {
       section_key: 'wedding_intro',
-      title: 'Tempat Indah untuk Merayakan Hari Istimewa Anda',
-      subtitle: 'Wujudkan Pernikahan Impian Bergaya Javanese Heritage di Bawah Naungan Joglo dan Rimbun Pepohonan',
-      content: 'Hari pernikahan adalah salah satu babak terindah dalam lembaran hidup Anda. Angkringan Widoro menawarkan perpaduan sempurna antara kemegahan arsitektur Joglo kayu jati klasik dengan lanskap kebon alami yang asri dan sejuk. Suasana hangat, pencahayaan temaram romantis di malam hari, serta semilir angin kebon menciptakan latar magis yang abadi untuk mengikat janji suci dan merayakan kebersamaan bersama orang-orang tercinta.',
+      title: 'Venue Wedding Outdoor',
+      subtitle: 'Wujudkan Pernikahan Outdoor Impian di Kebon Asri & Joglo Jawa dengan Kapasitas Hingga 1.000 Tamu',
+      content: 'Hari pernikahan adalah salah satu babak terindah dalam lembaran hidup Anda. Angkringan Widoro menghadirkan Venue Wedding Outdoor yang luas, sejuk, dan asri di bawah rimbun pepohonan dengan latar bangunan Joglo klasik, mampu menampung hingga 1.000 tamu undangan.',
       metadata_json: JSON.stringify({
-        capacity_summary: 'Kapasitas hingga 600 tamu (Area Joglo Semi-Indoor & Kebon Terbuka)',
-        decor_style: 'Modern Javanese Heritage & Rustic Garden Party',
-        inquiry_tagline: 'Konsultasikan tanggal spesial Anda bersama wedding specialist Angkringan Widoro'
+        capacity_summary: 'Kapasitas hingga 1.000 tamu (Venue Wedding Outdoor & Area Joglo)',
+        decor_style: 'Venue Wedding Outdoor • Javanese Heritage & Garden Party',
+        inquiry_tagline: 'Konsultasikan tanggal spesial Anda bersama pengelola Angkringan Widoro'
       })
     },
     {
@@ -395,14 +395,14 @@ function runSeed() {
       INSERT INTO venue_info (name, tagline, description, capacity_seated, capacity_standing, indoor_area_desc, outdoor_area_desc, hero_image)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     `).run(
-      'Widoro Heritage Joglo & Garden Venue',
-      'Merayakan Momen Abadi di Bawah Naungan Joglo Jawa dan Keasrian Kebon Klaten',
-      'Angkringan Widoro menyediakan ruang perayaan pesta pernikahan dan acara istimewa yang memadukan keindahan arsitektur Joglo kayu jati klasik dengan lanskap kebon terbuka yang asri dan hijau. Terletak di Cantelan, Ketandan, Klaten Utara (belakang Pabrik Vanili), venue ini menawarkan suasana tenang, privasi tinggi, serta akses mudah dan parkir luas.',
-      350,
-      600,
-      'Bangunan Joglo utama kayu jati bertiang sokoguru megah dengan ventilasi terbuka yang teduh, sangat anggun untuk pelaminan tradisi maupun modern rustic.',
-      'Halaman kebon rumput alami seluas lebih dari 1.500 m2 dengan kanopi pepohonan rindang dan instalasi tata lampu temaram romantis untuk resepsi malam hari.',
-      '/images/wedding-pelaminan-garden.jpg'
+      'Venue Wedding Outdoor Angkringan Widoro',
+      'Venue Wedding Outdoor — Merayakan Momen Abadi di Kebon Asri & Joglo Klaten',
+      'Angkringan Widoro menghadirkan Venue Wedding Outdoor yang luas, asri, dan teduh di bawah pepohonan rindang dengan sentuhan arsitektur Joglo Jawa klasik. Terletak di Cantelan, Ketandan, Klaten Utara (belakang Pabrik Vanili), venue ini mampu menampung hingga 1.000 tamu undangan serta dilengkapi area parkir gratis yang luas.',
+      500,
+      1000,
+      'Bangunan Joglo klasik berventilasi terbuka untuk area prasmanan keluarga, transit tamu, maupun prosesi adat.',
+      'Halaman taman kebon outdoor yang luas, sejuk, dan asri di bawah pepohonan rindang untuk pelaminan dan resepsi garden party hingga 1.000 tamu.',
+      '/images/wedding/pengantin-outdoor-widoro.jpg'
     );
     console.log('🏛️ Informasi venue pernikahan berhasil dibuat.');
   }
@@ -411,22 +411,23 @@ function runSeed() {
   const checkFac = db.prepare('SELECT count(*) as count FROM venue_facilities').get();
   if (checkFac.count === 0) {
     const facilities = [
-      { name: 'Bangunan Joglo Utama Kayu Jati', description: 'Arsitektur Joglo Jawa autentik dengan sokoguru megah dan atap tinggi yang sejuk alami.', icon: 'home', is_available: 1, display_order: 1 },
-      { name: 'Area Kebon Terbuka Rindang (Garden Area)', description: 'Lanskap rumput hijau asri dinaungi pepohonan rindang seluas 1.500+ m2 untuk pesta outdoor.', icon: 'tree', is_available: 1, display_order: 2 },
-      { name: 'Kapasitas Luas hingga 600 Tamu', description: 'Fleksibel untuk konsep resepsi standing party 600 pax atau round-table seated 350 pax.', icon: 'users', is_available: 1, display_order: 3 },
-      { name: 'Ruang Rias Pengantin & Keluarga Ber-AC', description: 'Kamar rias privat bersih berpenyejuk udara dilengkapi cermin rias dan toilet dalam.', icon: 'sparkles', is_available: 1, display_order: 4 },
-      { name: 'Panggung Pelaminan & Mini Stage Akustik', description: 'Area panggung kokoh siap dekorasi untuk pelaminan adat Jawa, modern rustic, maupun hiburan live music.', icon: 'music', is_available: 1, display_order: 5 },
-      { name: 'Sound System & Penerangan Romantis', description: 'Sistem tata suara jernih untuk prosesi akad nikah dan instalasi fairy lights kebon malam hari.', icon: 'mic', is_available: 1, display_order: 6 },
-      { name: 'Area Parkir Luas & Petugas Keamanan', description: 'Lahan parkir memadai untuk puluhan mobil dan ratusan sepeda motor dengan penjagaan penuh.', icon: 'shield', is_available: 1, display_order: 7 },
-      { name: 'Mushola Bersih & Toilet Nyaman', description: 'Fasilitas ibadah mushola yang tenang serta toilet representatif terawat untuk kenyamanan tamu.', icon: 'check-circle', is_available: 1, display_order: 8 },
-      { name: 'Layanan Katering Tradisional & Nusantara', description: 'Pilihan hidangan prasmanan lezat, live cooking gubukan Soto Kerbau, dan wedangan hangat.', icon: 'coffee', is_available: 1, display_order: 9 }
+      { name: 'Kapasitas Outdoor hingga 1.000 Tamu', description: 'Area kebon terbuka luas dan rindang yang nyaman menampung hingga 1.000 tamu undangan.', icon: 'users', is_available: 1, display_order: 1 },
+      { name: 'Fasilitas Kursi 70 Unit', description: 'Tersedia 70 kursi tamu yang tertata rapi untuk kenyamanan tamu dan keluarga.', icon: 'check-circle', is_available: 1, display_order: 2 },
+      { name: 'Ruang Rias', description: 'Ruang rias khusus yang nyaman dan privat untuk persiapan pengantin serta keluarga.', icon: 'sparkles', is_available: 1, display_order: 3 },
+      { name: 'Kamar Mandi', description: 'Fasilitas kamar mandi bersih dan terawat untuk kenyamanan pengantin serta seluruh tamu.', icon: 'check-circle', is_available: 1, display_order: 4 },
+      { name: 'Mushola', description: 'Tersedia fasilitas ibadah mushola yang tenang, bersih, dan nyaman di lingkungan venue.', icon: 'home', is_available: 1, display_order: 5 },
+      { name: 'Area Parkir Gratis', description: 'Lahan parkir luas dan gratis untuk kendaraan tamu maupun rombongan keluarga.', icon: 'check-circle', is_available: 1, display_order: 6 },
+      { name: 'Keamanan', description: 'Penjagaan keamanan selama acara berlangsung untuk menjaga ketertiban dan kenyamanan tamu.', icon: 'shield', is_available: 1, display_order: 7 },
+      { name: 'Sound System & Wireless Mic', description: 'Perangkat tata suara jernih beserta mikrofon nirkabel siap pakai untuk akad dan resepsi.', icon: 'mic', is_available: 1, display_order: 8 },
+      { name: 'Meja Penerima Tamu & Buku Tamu', description: 'Area penyambutan tamu lengkap dengan meja penerima tamu dan buku tamu.', icon: 'check-circle', is_available: 1, display_order: 9 },
+      { name: 'Meja Seserahan', description: 'Meja khusus yang disiapkan rapi untuk menata hantaran dan seserahan pengantin.', icon: 'sparkles', is_available: 1, display_order: 10 }
     ];
 
     const insertFac = db.prepare('INSERT INTO venue_facilities (name, description, icon, is_available, display_order) VALUES (?, ?, ?, ?, ?)');
     for (const f of facilities) {
       insertFac.run(f.name, f.description, f.icon, f.is_available, f.display_order);
     }
-    console.log('✨ 9 Fasilitas venue ditambahkan.');
+    console.log('✨ 10 Fasilitas venue ditambahkan.');
   }
 
   // 7. Wedding Packages
@@ -434,86 +435,26 @@ function runSeed() {
   if (checkPack.count === 0) {
     const packages = [
       {
-        name: 'Paket Joglo Asri (Intimate Wedding 100 Pax)',
-        slug: 'paket-joglo-asri',
-        price: 18500000,
+        name: 'Paket Venue Wedding Outdoor',
+        slug: 'paket-wedding-outdoor',
+        price: 7000000,
         pax: 100,
-        description: 'Sempurna untuk acara pernikahan intim, lamaran resmi, atau akad nikah khidmat bersama keluarga inti dan sahabat terdekat.',
+        description: 'Pilihan eksklusif Venue Wedding Outdoor Angkringan Widoro — Start from Rp 7.000.000, siap melayani hingga 1.000 tamu dengan suasana kebon asri.',
         inclusions_json: JSON.stringify([
-          'Penggunaan Joglo Utama selama 5 Jam',
-          'Buffet Prasmanan Mewah untuk 100 Pax (5 Menu Utama + Sup + Buah + Minuman)',
-          '1 Gubukan Tradisional Pilihan (Wedangan Rempah & Aneka Gorengan Panas)',
-          'Dekorasi Pelaminan Minimalis Heritage / Rustic Joglo (Lebar 4-6 meter)',
-          'Ruang Rias Pengantin Ber-AC',
-          'Sound System Standard & 2 Wireless Mic',
-          'Meja Penerima Tamu & Buku Tamu Eksklusif',
-          'Area Parkir Khusus Keluarga'
-        ]),
-        is_featured: 0,
-        is_active: 1,
-        display_order: 1
-      },
-      {
-        name: 'Paket Kebon Widoro (Garden & Joglo Heritage 250 Pax)',
-        slug: 'paket-kebon-widoro',
-        price: 38000000,
-        pax: 250,
-        description: 'Paket terfavorit! Memadukan pesona Joglo klasik dan keindahan taman kebon terbuka dengan dekorasi hangat bernuansa budaya.',
-        inclusions_json: JSON.stringify([
-          'Penggunaan Area Joglo dan Seluruh Kebon Terbuka selama 6 Jam',
-          'Buffet Prasmanan Lengkap untuk 250 Pax (6 Menu Utama + 2 Pilihan Sup + Dessert)',
-          '2 Gubukan Spesial: Soto Kerbau Widoro (100 Porsi) & Es Dawet Nangka (150 Porsi)',
-          'Dekorasi Pelaminan Modern Javanese Heritage (Lebar 6-8 meter) dengan Bunga Segar',
-          'Dekorasi Photobooth Heritage & Welcome Gate Masuk Kayu Jati',
-          'Tata Lampu Gantung Kebon (Fairy Lights Garden & Spotlights Joglo)',
-          '2 Ruang Rias (Pengantin & Keluarga) Ber-AC',
-          'Sound System 3.000 Watt + Operator Standby',
-          'Panggung Akustik / Hiburan & Kursi Tamu + Cover',
-          'Tim Pengatur Parkir & Keamanan Dedikasi'
+          '100 Pax Prasmanan',
+          'Fasilitas Kursi 70',
+          'Ruang Rias',
+          'Kamar Mandi',
+          'Mushola',
+          'Area Parkir Gratis',
+          'Keamanan',
+          'Sound System & Wireless Mic',
+          'Meja Penerima Tamu & Buku Tamu',
+          'Meja Seserahan'
         ]),
         is_featured: 1,
         is_active: 1,
-        display_order: 2
-      },
-      {
-        name: 'Paket Ageng Widoro (Grand Heritage Celebration 500 Pax)',
-        slug: 'paket-ageng-widoro',
-        price: 68000000,
-        pax: 500,
-        description: 'Perayaan agung pesta pernikahan adat Jawa atau modern heritage dengan fasilitas menyeluruh dan kenyamanan maksimal untuk seluruh tamu kehormatan.',
-        inclusions_json: JSON.stringify([
-          'Penggunaan Seluruh Kompleks Angkringan Widoro (Eksklusif Tutup untuk Umum)',
-          'Buffet Prasmanan Royal Heritage untuk 500 Pax (Pilihan Masakan Nusantara & Jawa Kraton)',
-          '4 Gubukan Eksklusif Termasuk Soto Kerbau Widoro (200 Porsi), Sate Ayam/Kambing, Siomay, & Aneka Wedangan',
-          'Dekorasi Pelaminan Ageng Mewah Adat Jawa / Luxury Rustic dengan Rangkaian Bunga Segar Penuh',
-          'Dekorasi Lengkap: Lorong Masuk Adat, Photobooth Premium, Pergola Bunga, dan Meja VIP',
-          'Pencahayaan Artistik Temaram Romantis (Fairy Lights + Ambience Par LED)',
-          'Master of Ceremony (MC) Profesional Akad & Resepsi',
-          'Sound System 5.000 Watt + Panggung Live Music',
-          'Ruang Rias Pengantin & Keluarga Besar Ber-AC',
-          'Bantuan Pengurusan Perizinan & Koordinasi Keamanan Lingkungan'
-        ]),
-        is_featured: 0,
-        is_active: 1,
-        display_order: 3
-      },
-      {
-        name: 'Paket Spesial Gathering & Reuni Keluarga (50 Pax)',
-        slug: 'paket-gathering-reuni',
-        price: 6500000,
-        pax: 50,
-        description: 'Pilihan hemat dan nyaman untuk temu kangen alumni, reuni keluarga besar, arisan paguyuban, atau gathering kantor santai di tengah kebon.',
-        inclusions_json: JSON.stringify([
-          'Penggunaan Area Joglo Semi-Outdoor selama 4 Jam',
-          'Buffet Prasmanan Khas Angkringan untuk 50 Pax',
-          'Wedang Rempah Bebas Refill & Snack Gorengan Panas',
-          'Sound System Standard & Mic untuk Sambutan/Karaoke',
-          'Bebas Membawa Dekorasi Tambahan',
-          'Parkir Nyaman & Gratis'
-        ]),
-        is_featured: 0,
-        is_active: 1,
-        display_order: 4
+        display_order: 1
       }
     ];
 
@@ -525,7 +466,7 @@ function runSeed() {
     for (const p of packages) {
       insertPack.run(p.name, p.slug, p.price, p.pax, p.description, p.inclusions_json, p.is_featured, p.is_active, p.display_order);
     }
-    console.log('💍 4 Paket pernikahan & event ditambahkan.');
+    console.log('💍 Paket Venue Wedding Outdoor ditambahkan.');
   }
 
   // 8. Gallery Images
@@ -533,40 +474,67 @@ function runSeed() {
   if (checkGal.count === 0) {
     const galleryItems = [
       {
-        title: 'Prosesi Pernikahan Adat Jawa di Kebon & Joglo',
+        title: 'Pelaminan Outdoor di Bawah Rimbun Pepohonan',
         category: 'wedding',
-        image_url: '/images/wedding-akad-joglo.jpg',
-        description: 'Momen sakral akad dan panggih pernikahan adat Jawa di pelataran kebon asri dengan latar arsitektur Joglo Angkringan Widoro.',
+        image_url: '/images/wedding/pelaminan-outdoor.jpg',
+        description: 'Dekorasi pelaminan floral anggun di halaman rumput hijau yang teduh dan alami.',
         is_featured: 1,
         is_published: 1,
         display_order: 1
       },
       {
-        title: 'Pelaminan Garden Wedding Kebon Widoro',
+        title: 'Momen Pengantin di Venue Wedding Outdoor & Joglo',
         category: 'wedding',
-        image_url: '/images/wedding-pelaminan-garden.jpg',
-        description: 'Pelaminan outdoor berlatar rimbunnya pepohonan kebon dengan sofa putih dan rangkaian bunga pastel yang anggun.',
+        image_url: '/images/wedding/pengantin-outdoor-widoro.jpg',
+        description: 'Pasangan pengantin di area taman terbuka berlatar bangunan tradisional Joglo Angkringan Widoro.',
         is_featured: 1,
         is_published: 1,
         display_order: 2
       },
       {
-        title: 'Gerbang Dekorasi Garden Wedding',
-        category: 'venue',
-        image_url: '/images/wedding-garden-gate.jpg',
-        description: 'Welcome gate pernikahan outdoor bernuansa putih dan floral segar di jalur taman batu alam Angkringan Widoro.',
+        title: 'Prosesi Akad Nikah Berlatar Joglo Klasik',
+        category: 'wedding',
+        image_url: '/images/wedding/momen-akad-joglo.jpg',
+        description: 'Momen sakral pernikahan di area outdoor dengan latar genteng Joglo khas Jawa.',
         is_featured: 1,
         is_published: 1,
         display_order: 3
       },
       {
-        title: 'Potret Pengantin di Pelataran Joglo & Kebon',
+        title: 'Area Prasmanan & Hidangan Kebon',
         category: 'wedding',
-        image_url: '/images/wedding-couple-joglo.jpg',
-        description: 'Suasana hangat perayaan pernikahan dengan juntaian kain putih di bawah pepohonan dan bangunan Joglo kayu.',
+        image_url: '/images/wedding/prasmanan-kebon.jpg',
+        description: 'Penataan meja prasmanan, gubukan, dan minuman segar di tengah taman outdoor yang asri.',
         is_featured: 1,
         is_published: 1,
         display_order: 4
+      },
+      {
+        title: 'Gerbang Selamat Datang Floral Outdoor',
+        category: 'wedding',
+        image_url: '/images/wedding/gerbang-masuk-outdoor.jpg',
+        description: 'Pintu masuk tamu berhiaskan tirai putih dan rangkaian bunga segar menuju area resepsi kebon.',
+        is_featured: 1,
+        is_published: 1,
+        display_order: 5
+      },
+      {
+        title: 'Kehangatan Tamu Undangan di Taman Terbuka',
+        category: 'wedding',
+        image_url: '/images/wedding/tamu-garden-party.jpg',
+        description: 'Suasana akrab keluarga dan tamu undangan di area garden party yang lapang dan teduh.',
+        is_featured: 0,
+        is_published: 1,
+        display_order: 6
+      },
+      {
+        title: 'Sudut Dekorasi Taman & Banner Doa Pengantin',
+        category: 'wedding',
+        image_url: '/images/wedding/dekorasi-banner-taman.jpg',
+        description: 'Detail dekorasi kain doa pernikahan yang menggantung cantik di antara pepohonan taman.',
+        is_featured: 0,
+        is_published: 1,
+        display_order: 7
       },
       {
         title: 'Udang Asam Manis Spesial Angkringan Widoro',
@@ -575,7 +543,7 @@ function runSeed() {
         description: 'Sajian Udang Asam Manis hangat di meja kayu berlatar keasrian kebon hijau Angkringan Widoro.',
         is_featured: 1,
         is_published: 1,
-        display_order: 5
+        display_order: 8
       },
       {
         title: 'Cumi Asam Manis Spesial Angkringan Widoro',
@@ -584,7 +552,7 @@ function runSeed() {
         description: 'Sajian Cumi Asam Manis gurih menggugah selera yang dinikmati santai dengan konsep Nguliner Neng Kebon.',
         is_featured: 1,
         is_published: 1,
-        display_order: 6
+        display_order: 9
       }
     ];
 
@@ -596,7 +564,7 @@ function runSeed() {
     for (const g of galleryItems) {
       insertGal.run(g.title, g.category, g.image_url, g.description, g.is_featured, g.is_published, g.display_order);
     }
-    console.log('🖼️ 9 Foto galeri beresolusi tinggi ditambahkan.');
+    console.log('🖼️ Foto galeri asli & kuliner ditambahkan.');
   }
 
   // 9. Testimonials

@@ -884,11 +884,11 @@ const AdminApp = {
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label">Kapasitas Seated (Duduk Round-table)</label>
-                <input type="number" name="capacity_seated" class="form-control" value="${venue.capacity_seated || 350}">
+                <input type="number" name="capacity_seated" class="form-control" value="${venue.capacity_seated || 500}">
               </div>
               <div class="form-group">
-                <label class="form-label">Kapasitas Standing (Standing Buffet)</label>
-                <input type="number" name="capacity_standing" class="form-control" value="${venue.capacity_standing || 600}">
+                <label class="form-label">Kapasitas Standing / Outdoor (Maksimal)</label>
+                <input type="number" name="capacity_standing" class="form-control" value="${venue.capacity_standing || 1000}">
               </div>
             </div>
 
@@ -965,8 +965,8 @@ const AdminApp = {
       e.preventDefault();
       const formData = new FormData(form);
       const payload = Object.fromEntries(formData.entries());
-      payload.capacity_seated = parseInt(payload.capacity_seated) || 350;
-      payload.capacity_standing = parseInt(payload.capacity_standing) || 600;
+      payload.capacity_seated = parseInt(payload.capacity_seated) || 500;
+      payload.capacity_standing = parseInt(payload.capacity_standing) || 1000;
 
       try {
         await API.put('/venue', payload);

@@ -244,18 +244,18 @@ const PublicApp = {
             <!-- 2. Wedding & Special Events -->
             <div class="experience-card">
               <div class="experience-img-wrap">
-                <img src="/images/wedding-couple-joglo.jpg" alt="Wedding Venue Joglo Angkringan Widoro" class="experience-img" style="object-position: center 20%;">
-                <span class="experience-overlay-badge">Venue & Perayaan</span>
+                <img src="/images/wedding/pengantin-outdoor-widoro.jpg" alt="Venue Wedding Outdoor Angkringan Widoro" class="experience-img" style="object-position: center 20%;">
+                <span class="experience-overlay-badge">Venue Wedding Outdoor</span>
               </div>
               <div class="experience-body">
-                <h3 class="experience-title font-serif">Destinasi Pernikahan Javanese Heritage</h3>
-                <p class="experience-text">Ruang anggun dan berkesan untuk momen sakral sekali seumur hidup. Memadukan arsitektur Joglo kayu jati klasik nan megah dengan area garden terbuka bertabur kilau lampu temaram romantis berkapasitas hingga 600 tamu.</p>
+                <h3 class="experience-title font-serif">Venue Wedding Outdoor</h3>
+                <p class="experience-text">Rayakan momen sakral pernikahan Anda di ruang terbuka yang luas dan sejuk di tengah kebon asri dengan latar Joglo Jawa klasik, berkapasitas hingga <strong>1.000 tamu</strong>.</p>
                 <ul class="experience-features">
-                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Bangunan Joglo jati asli semi-outdoor yang sejuk</li>
-                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Area kebon rumput alami 1.500+ m2 untuk garden party</li>
-                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Fasilitas lengkap: ruang rias AC, sound, katering, parkir lapang</li>
+                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Venue Wedding Outdoor asri di bawah pepohonan rindang</li>
+                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Kapasitas luas hingga 1.000 tamu undangan</li>
+                  <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Paket eksklusif mulai Rp 7 Juta (100 Pax Prasmanan) & parkir gratis</li>
                 </ul>
-                <a href="/wedding-venue" class="btn btn-primary">Eksplorasi Paket Wedding Venue &rarr;</a>
+                <a href="/wedding-venue" class="btn btn-primary">Eksplorasi Venue Wedding Outdoor &rarr;</a>
               </div>
             </div>
           </div>
@@ -301,31 +301,31 @@ const PublicApp = {
         <div class="container">
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; align-items: center;">
             <div>
-              <span class="badge-heritage">Ruang Sakral Penuh Makna</span>
-              <h2 class="section-title" style="color: var(--color-warm-cream); text-align: left;">Merayakan Cinta dalam Kehangatan Tradisi Jawa</h2>
+              <span class="badge-heritage">Venue Wedding Outdoor</span>
+              <h2 class="section-title" style="color: var(--color-warm-cream); text-align: left;">Venue Wedding Outdoor Berkapasitas Hingga 1.000 Tamu</h2>
               <p style="font-size: 1.05rem; line-height: 1.7; margin-bottom: 24px;">
-                Wujudkan resepsi pernikahan impian Anda di bawah naungan Joglo kayu jati bersejarah dan hamparan kebon hijau rindang. Angkringan Widoro menyediakan paket pernikahan menyeluruh mulai dari intimate wedding 100 pax hingga pesta ageng 500+ tamu dengan hidangan katering istimewa dan suasana malam bertabur fairy lights.
+                Wujudkan resepsi pernikahan outdoor impian Anda di hamparan kebon hijau rindang dengan latar arsitektur Joglo Jawa klasik. Tersedia paket pilihan eksklusif mulai dari <strong>Rp 7.000.000</strong> (100 pax prasmanan) lengkap dengan kursi, ruang rias, mushola, sound system, dan area parkir gratis.
               </p>
               <div style="display: flex; gap: 20px; margin-bottom: 30px; flex-wrap: wrap;">
                 <div>
-                  <div style="font-size: 2rem; font-weight: 800; color: var(--color-warm-cream); font-family: var(--font-serif);">600+</div>
+                  <div style="font-size: 2rem; font-weight: 800; color: var(--color-warm-cream); font-family: var(--font-serif);">1.000</div>
                   <div style="font-size: 0.85rem; color: var(--color-wood-lighter);">Kapasitas Tamu</div>
                 </div>
                 <div style="width: 1px; background: rgba(233,223,201,0.2);"></div>
                 <div>
-                  <div style="font-size: 2rem; font-weight: 800; color: var(--color-warm-cream); font-family: var(--font-serif);">1.500 m²</div>
-                  <div style="font-size: 0.85rem; color: var(--color-wood-lighter);">Area Kebon & Joglo</div>
+                  <div style="font-size: 2rem; font-weight: 800; color: var(--color-warm-cream); font-family: var(--font-serif);">Start 7 Jt</div>
+                  <div style="font-size: 0.85rem; color: var(--color-wood-lighter);">Paket Wedding Outdoor</div>
                 </div>
                 <div style="width: 1px; background: rgba(233,223,201,0.2);"></div>
                 <div>
-                  <div style="font-size: 2rem; font-weight: 800; color: var(--color-warm-cream); font-family: var(--font-serif);">Lengkap</div>
-                  <div style="font-size: 0.85rem; color: var(--color-wood-lighter);">Katering & Fasilitas AC</div>
+                  <div style="font-size: 2rem; font-weight: 800; color: var(--color-warm-cream); font-family: var(--font-serif);">Gratis</div>
+                  <div style="font-size: 0.85rem; color: var(--color-wood-lighter);">Area Parkir & Keamanan</div>
                 </div>
               </div>
               <a href="/wedding-venue" class="btn btn-secondary">Pelajari Paket & Kirim Inquiry &rarr;</a>
             </div>
             <div style="position: relative;">
-              <img src="/images/wedding-pelaminan-garden.jpg" alt="Joglo Wedding Venue" style="width: 100%; max-height: 460px; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow-xl); border: 2px solid var(--color-natural-wood);">
+              <img src="/images/wedding/pelaminan-outdoor.jpg" alt="Venue Wedding Outdoor Angkringan Widoro" style="border-radius: var(--radius-lg); box-shadow: var(--shadow-xl); border: 2px solid var(--color-natural-wood); width: 100%; max-height: 440px; object-fit: cover;">
             </div>
           </div>
         </div>
@@ -647,23 +647,23 @@ const PublicApp = {
       <section class="section" style="padding-top: var(--spacing-3xl);">
         <div class="container">
           <div class="section-header">
-            <span class="badge-heritage">Destinasi Momen Bahagia</span>
-            <h1 class="section-title">A Beautiful Place to Celebrate Your Special Day</h1>
-            <p class="section-subtitle">Wujudkan pernikahan impian berlatar keanggunan Joglo Jawa klasik dan hamparan taman kebon asri di Klaten.</p>
+            <span class="badge-heritage">Venue Wedding Outdoor • Kapasitas Hingga 1.000 Tamu</span>
+            <h1 class="section-title">Venue Wedding Outdoor</h1>
+            <p class="section-subtitle">Wujudkan pernikahan outdoor impian di taman kebon rindang nan asri berlatar Joglo Jawa klasik dengan daya tampung hingga <strong>1.000 tamu</strong>.</p>
           </div>
 
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; align-items: center; margin-bottom: var(--spacing-4xl);">
             <div>
-              <h2 class="font-serif" style="font-size: 1.8rem; margin-bottom: 16px; color: var(--color-dark-walnut);">${venue.name || 'Widoro Heritage Joglo & Garden Venue'}</h2>
+              <h2 class="font-serif" style="font-size: 1.8rem; margin-bottom: 16px; color: var(--color-dark-walnut);">${venue.name || 'Venue Wedding Outdoor Angkringan Widoro'}</h2>
               <p style="font-size: 1.05rem; line-height: 1.7; color: var(--color-charcoal); margin-bottom: 20px;">
-                ${venue.description || 'Angkringan Widoro menyediakan ruang perayaan pesta pernikahan dan acara istimewa yang memadukan keindahan arsitektur Joglo kayu jati klasik dengan lanskap kebon terbuka yang asri dan hijau.'}
+                ${venue.description || 'Angkringan Widoro menghadirkan Venue Wedding Outdoor yang luas, asri, dan teduh di bawah pepohonan rindang dengan sentuhan arsitektur Joglo Jawa klasik. Cocok untuk akad nikah maupun resepsi garden party berkapasitas hingga 1.000 tamu.'}
               </p>
               
               <div style="background-color: #fff; border-radius: var(--radius-md); padding: 18px; border: 1px solid var(--color-border-subtle); margin-bottom: 24px;">
                 <h4 class="font-serif" style="color: var(--color-dark-walnut); margin-bottom: 8px;">Kapasitas & Area Venue:</h4>
-                <p style="margin-bottom: 6px; font-size: 0.92rem;"><strong>Semi-Indoor Joglo Utama:</strong> ${venue.indoor_area_desc || 'Joglo kayu jati bertiang sokoguru megah dengan ventilasi terbuka yang teduh.'}</p>
-                <p style="margin-bottom: 6px; font-size: 0.92rem;"><strong>Outdoor Garden Area:</strong> ${venue.outdoor_area_desc || 'Halaman kebon rumput alami 1.500 m2 dinaungi pepohonan rindang dan fairy lights.'}</p>
-                <p style="margin-bottom: 0; font-size: 0.92rem; color: var(--color-natural-wood);"><strong>Daya Tampung:</strong> Hingga ${venue.capacity_standing || 600} tamu standing party / ${venue.capacity_seated || 350} tamu seated buffet.</p>
+                <p style="margin-bottom: 6px; font-size: 0.92rem;"><strong>Area Outdoor Kebon Utama:</strong> ${venue.outdoor_area_desc || 'Halaman taman outdoor yang luas dan teduh di bawah pepohonan rindang untuk konsep resepsi garden party.'}</p>
+                <p style="margin-bottom: 6px; font-size: 0.92rem;"><strong>Area Joglo Pendamping:</strong> ${venue.indoor_area_desc || 'Bangunan Joglo klasik berventilasi terbuka untuk area prasmanan keluarga, transit tamu, maupun prosesi adat.'}</p>
+                <p style="margin-bottom: 0; font-size: 0.95rem; color: var(--color-natural-wood);"><strong>Kapasitas Tamu:</strong> Hingga ${venue.capacity_standing || 1000} Tamu</p>
               </div>
 
               <a href="#wedding-inquiry-section" class="btn btn-secondary">Kirim Formulir Wedding Inquiry &darr;</a>
@@ -671,7 +671,7 @@ const PublicApp = {
 
             <div>
               <div style="border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-xl);">
-                <img src="${venue.hero_image || '/images/wedding-pelaminan-garden.jpg'}" alt="Widoro Wedding Venue" style="width: 100%; height: 420px; object-fit: cover;">
+                <img src="${venue.hero_image || '/images/wedding/pengantin-outdoor-widoro.jpg'}" alt="Venue Wedding Outdoor Angkringan Widoro" style="width: 100%; height: 420px; object-fit: cover; object-position: center 20%;">
               </div>
             </div>
           </div>
@@ -679,15 +679,15 @@ const PublicApp = {
           <!-- WEDDING VENUE GALLERY -->
           <div style="margin-bottom: var(--spacing-4xl);">
             <div class="section-header" style="margin-bottom: var(--spacing-2xl);">
-              <span class="badge-heritage">Dokumentasi Acara</span>
-              <h3 class="section-title" style="font-size: 2rem;">Galeri Dekorasi & Suasana Wedding</h3>
+              <span class="badge-heritage">Dokumentasi Asli Venue</span>
+              <h3 class="section-title" style="font-size: 2rem;">Galeri Dekorasi & Suasana Wedding Outdoor</h3>
             </div>
             <div class="gallery-grid">
               ${weddingPhotos.map(g => `
                 <div class="gallery-item" onclick="PublicApp.openLightbox('${g.image_url}', '${g.title}', '${g.description || ''}')">
                   <img src="${g.image_url}" alt="${g.title}" class="gallery-thumb" loading="lazy">
                   <div class="gallery-caption-overlay">
-                    <span class="gallery-caption-cat">Pernikahan & Acara</span>
+                    <span class="gallery-caption-cat">Venue Wedding Outdoor</span>
                     <h5 class="gallery-caption-title font-serif">${g.title}</h5>
                   </div>
                 </div>
@@ -720,11 +720,11 @@ const PublicApp = {
           <div style="margin-bottom: var(--spacing-4xl);">
             <div class="section-header" style="margin-bottom: var(--spacing-2xl);">
               <span class="badge-heritage">Pilihan Eksklusif</span>
-              <h3 class="section-title" style="font-size: 2rem;">Paket Pernikahan & Acara Spesial</h3>
-              <p class="section-subtitle">Didesain cermat untuk memberikan kepuasan, kemewahan budaya, dan kemudahan bagi kedua mempelai.</p>
+              <h3 class="section-title" style="font-size: 2rem;">Paket Venue Wedding Outdoor</h3>
+              <p class="section-subtitle">Paket pernikahan outdoor terjangkau dan lengkap dengan kapasitas area hingga 1.000 tamu.</p>
             </div>
 
-            <div class="packages-grid">
+            <div class="packages-grid" style="${packages.length === 1 ? 'grid-template-columns: minmax(300px, 560px); justify-content: center;' : ''}">
               ${packages.map(p => {
                 let inclusions = [];
                 try {
@@ -735,16 +735,17 @@ const PublicApp = {
 
                 return `
                   <div class="package-card ${p.is_featured ? 'featured' : ''}">
-                    ${p.is_featured ? '<div class="package-featured-badge">Paling Diminati</div>' : ''}
+                    ${p.is_featured ? '<div class="package-featured-badge">Pilihan Eksklusif</div>' : ''}
                     <h3 class="package-name font-serif">${p.name}</h3>
-                    <div class="package-pax-badge">${p.pax} Undangan (Pax)</div>
+                    <div class="package-pax-badge">${p.pax} Pax Prasmanan • Kapasitas Venue hingga 1.000 Tamu</div>
                     
                     <div class="package-price-wrap">
+                      <div style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--color-natural-wood); margin-bottom: 4px;">Start From</div>
                       <div class="package-price-num">${formatRupiah(p.price)}</div>
-                      <span style="font-size: 0.8rem; color: var(--color-charcoal-muted);">Harga Bersahabat • Sudah Termasuk Venue</span>
+                      <span style="font-size: 0.82rem; color: var(--color-charcoal-muted);">Sudah Termasuk 100 Pax Prasmanan & Fasilitas Venue</span>
                     </div>
 
-                    <p style="font-size: 0.88rem; color: var(--color-charcoal-muted); margin-bottom: 16px;">${p.description}</p>
+                    ${p.description ? `<p style="font-size: 0.9rem; color: var(--color-charcoal-muted); margin-bottom: 18px; text-align: center;">${p.description}</p>` : ''}
 
                     <ul class="package-inclusions">
                       ${inclusions.map(inc => `
@@ -756,7 +757,7 @@ const PublicApp = {
                     </ul>
 
                     <a href="#wedding-inquiry-section" class="btn ${p.is_featured ? 'btn-primary' : 'btn-outline'}" onclick="PublicApp.prefillPackage('${p.name}')">
-                      Pilih Paket Ini
+                      Konsultasikan Paket Ini
                     </a>
                   </div>
                 `;
@@ -822,7 +823,7 @@ const PublicApp = {
 
               <div class="form-group">
                 <label class="form-label">Pesan Tambahan, Permintaan Khusus, atau Paket yang Diminati</label>
-                <textarea name="message" id="wedding-message" class="form-control" placeholder="Tuliskan jika ada preferensi paket (misal: Paket Kebon Widoro), tema dekorasi, atau jadwal survei lokasi..."></textarea>
+                <textarea name="message" id="wedding-message" class="form-control" placeholder="Tuliskan jika ada permintaan tambahan (misal: tambahan porsi prasmanan, tema dekorasi outdoor, atau jadwal survei lokasi)..."></textarea>
               </div>
 
               <div style="background-color: rgba(164, 119, 79, 0.1); border-left: 4px solid var(--color-natural-wood); padding: 12px 16px; border-radius: var(--radius-sm); margin-bottom: var(--spacing-lg); font-size: 0.85rem; color: var(--color-charcoal);">
