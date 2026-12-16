@@ -50,7 +50,9 @@ body.admin-body {
 }
 
 .login-logo {
-  height: 60px;
+  height: 92px;
+  width: auto;
+  object-fit: contain;
   margin: 0 auto var(--spacing-md) auto;
 }
 
@@ -99,8 +101,12 @@ body.admin-body {
 }
 
 .sidebar-logo {
-  height: 40px;
-  width: auto;
+  height: 44px;
+  width: 44px;
+  object-fit: contain;
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 2px;
 }
 
 .sidebar-brand-name {

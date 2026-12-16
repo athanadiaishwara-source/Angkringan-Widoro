@@ -103,7 +103,7 @@ const AdminApp = {
         <!-- SIDEBAR -->
         <aside class="admin-sidebar" id="admin-sidebar">
           <div class="sidebar-header">
-            <img src="/images/logo.svg" alt="Logo Widoro" class="sidebar-logo">
+            <img src="/images/logo-widoro.jpg" alt="Logo Widoro" class="sidebar-logo">
             <div>
               <div class="sidebar-brand-name">Angkringan Widoro</div>
               <div class="sidebar-brand-sub">PANEL PENGELOLA CMS</div>
@@ -235,7 +235,7 @@ const AdminApp = {
       <div class="admin-login-wrapper">
         <div class="login-card">
           <div class="login-header">
-            <img src="/images/logo.svg" alt="Angkringan Widoro" class="login-logo">
+            <img src="/images/logo-widoro.jpg" alt="Angkringan Widoro" class="login-logo">
             <h2 class="login-title">Masuk ke Panel Pengelola</h2>
             <p class="login-subtitle">Kelola menu, reservasi, galeri, dan konten website</p>
           </div>
