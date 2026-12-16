@@ -184,6 +184,162 @@ function runSeed() {
       },
       {
         category_id: 1,
+        name: 'Iga Bakar Widoro',
+        slug: 'iga-bakar-widoro',
+        description: 'Iga sapi bakar bumbu rempah kecap manis gurih di atas daun pisang, disajikan bersama jagung, buncis, wortel, dan semangkuk kuah kaldu hangat.',
+        price: 0,
+        price_confirmed: 0,
+        image_url: '/images/menu-iga-bakar.jpg',
+        is_signature: 1,
+        is_published: 1,
+        display_order: 3
+      },
+      {
+        category_id: 1,
+        name: 'Sop Iga Bening',
+        slug: 'sop-iga-bening',
+        description: 'Sop iga sapi berkuah kaldu bening segar dengan potongan wortel, kentang, dan daun seledri, lengkap dengan sambal kecap cabai rawit.',
+        price: 0,
+        price_confirmed: 0,
+        image_url: '/images/menu-sop-iga-bening.jpg',
+        is_signature: 1,
+        is_published: 1,
+        display_order: 4
+      },
+      {
+        category_id: 1,
+        name: 'Mangut Lele Kebon',
+        slug: 'mangut-lele-kebon',
+        description: 'Ikan lele goreng gurih berkuah santan kuning rempah Jawa dengan aroma daun kemangi, cabai hijau, dan taburan bawang goreng.',
+        price: 0,
+        price_confirmed: 0,
+        image_url: '/images/menu-mangut-lele.jpg',
+        is_signature: 1,
+        is_published: 1,
+        display_order: 5
+      },
+      {
+        category_id: 1,
+        name: 'Udang Saus Padang',
+        slug: 'udang-saus-padang',
+        description: 'Udang utuh segar dimasak dengan saus Padang pedas gurih kental dan taburan daun bawang serta wijen panggang.',
+        price: 0,
+        price_confirmed: 0,
+        image_url: '/images/menu-udang-saus-padang.jpg',
+        is_signature: 0,
+        is_published: 1,
+        display_order: 6
+      },
+      {
+        category_id: 1,
+        name: 'Nasi Ayam Crispy Saus Kecap',
+        slug: 'nasi-ayam-crispy-saus',
+        description: 'Nasi putih hangat bertabur bawang goreng dengan potongan ayam goreng tepung berbumbu saus kecap gurih, lalapan segar, dan saus sambal.',
+        price: 0,
+        price_confirmed: 0,
+        image_url: '/images/menu-nasi-ayam-saus.jpg',
+        is_signature: 0,
+        is_published: 1,
+        display_order: 7
+      },
+      {
+        category_id: 1,
+        name: 'Paket Iga Bakar Komplit',
+        slug: 'paket-iga-bakar-komplit',
+        description: 'Sajian lengkap untuk makan bersama: Iga Bakar Widoro kuah kaldu, nasi hangat, kentang wedges, serta aneka gorengan seafood renyah.',
+        price: 0,
+        price_confirmed: 0,
+        image_url: '/images/menu-paket-iga-bakar.jpg',
+        is_signature: 0,
+        is_published: 1,
+        display_order: 8
+      },
+      {
+        category_id: 1,
+        name: 'Paket Seafood & Sup Kebon',
+        slug: 'paket-seafood-sup-kebon',
+        description: 'Hidangan kebersamaan meja kebon berisi cumi dan udang goreng tepung renyah, cumi asam manis, udang saus, serta sup hangat.',
+        price: 0,
+        price_confirmed: 0,
+        image_url: '/images/menu-paket-seafood-kebon.jpg',
+        is_signature: 0,
+        is_published: 1,
+        display_order: 9
+      },
+      {
+        category_id: 3,
+        name: 'Udang Goreng Tepung Crispy',
+        slug: 'udang-goreng-tepung-crispy',
+        description: 'Udang goreng balut tepung renyah keemasan yang gurih di luar dan lembut di dalam, disajikan dengan daun selada dan saus sambal.',
+        price: 0,
+        price_confirmed: 0,
+        image_url: '/images/menu-udang-crispy.jpg',
+        is_signature: 0,
+        is_published: 1,
+        display_order: 10
+      },
+      {
+        category_id: 3,
+        name: 'Cumi Goreng Tepung Crispy',
+        slug: 'cumi-goreng-tepung-crispy',
+        description: 'Cumi segar digoreng tepung krispi renyah dengan cocolan saus sambal pedas manis untuk teman santai di kebon.',
+        price: 0,
+        price_confirmed: 0,
+        image_url: '/images/menu-cumi-crispy.jpg',
+        is_signature: 0,
+        is_published: 1,
+        display_order: 11
+      },
+      {
+        category_id: 3,
+        name: 'Kentang Wedges Mayones',
+        slug: 'kentang-wedges-mayones',
+        description: 'Potongan kentang wedges goreng renyah bertabur parsley dengan siraman saus mayones lembut dan saus sambal.',
+        price: 0,
+        price_confirmed: 0,
+        image_url: '/images/menu-potato-wedges.jpg',
+        is_signature: 0,
+        is_published: 1,
+        display_order: 12
+      },
+      {
+        category_id: 4,
+        name: 'Es Jeruk Nipis Sunset Squash',
+        slug: 'es-jeruk-nipis-sunset-squash',
+        description: 'Minuman dingin menyegarkan perpaduan sirup tropis, perasan jeruk nipis segar, dan irisan jeruk nipis yang pas dinikmati di kebon.',
+        price: 0,
+        price_confirmed: 0,
+        image_url: '/images/menu-es-squash-jeruk.jpg',
+        is_signature: 0,
+        is_published: 1,
+        display_order: 13
+      },
+      {
+        category_id: 4,
+        name: 'Wedang Uwuh Komplit Gula Batu',
+        slug: 'wedang-uwuh-komplit',
+        description: 'Racikan kayu secang merah, jahe emprit geprek, cengkeh, kapulaga, serai, daun kayu manis, dan gula batu asli. Hangat, wangi, menyehatkan tubuh.',
+        price: 10000,
+        price_confirmed: 1,
+        image_url: '/images/menu-wedang-uwuh.jpg',
+        is_signature: 1,
+        is_published: 1,
+        display_order: 14
+      },
+      {
+        category_id: 1,
+        name: 'Ayam Bakar Madu Joglo',
+        slug: 'ayam-bakar-madu-joglo',
+        description: 'Ayam kampung ungkep bumbu rempah Jawa klasik dibakar dengan olesan madu murni dan kecap manis premium, disajikan dengan daun kemangi, mentimun, dan sambal terasi.',
+        price: 28000,
+        price_confirmed: 1,
+        image_url: '/images/menu-ayam-kampung-bakar.jpg',
+        is_signature: 1,
+        is_published: 1,
+        display_order: 15
+      },
+      {
+        category_id: 1,
         name: 'Soto Kerbau Widoro (Signature)',
         slug: 'soto-kerbau-widoro',
         description: 'Menu andalan legendaris yang pernah menjadi sorotan media kuliner! Daging kerbau empuk tanpa prengus dipadu kaldu rempah kuning gurih bening, tauge renyah, bihun, seledri, dan bawang goreng harum.',
@@ -192,7 +348,7 @@ function runSeed() {
         image_url: 'https://images.unsplash.com/photo-1572656631137-7935297eff55?auto=format&fit=crop&w=800&q=80',
         is_signature: 1,
         is_published: 1,
-        display_order: 3
+        display_order: 16
       },
       {
         category_id: 1,
@@ -204,7 +360,7 @@ function runSeed() {
         image_url: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80',
         is_signature: 0,
         is_published: 1,
-        display_order: 2
+        display_order: 17
       },
       {
         category_id: 1,
@@ -216,19 +372,7 @@ function runSeed() {
         image_url: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80',
         is_signature: 1,
         is_published: 1,
-        display_order: 3
-      },
-      {
-        category_id: 1,
-        name: 'Ayam Bakar Madu Joglo',
-        slug: 'ayam-bakar-madu-joglo',
-        description: 'Ayam ungkep bumbu rempah Jawa klasik dibakar dengan olesan madu murni dan kecap manis premium, disajikan dengan lalapan segar dan sambal bajak terasi.',
-        price: 28000,
-        price_confirmed: 1,
-        image_url: 'https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=800&q=80',
-        is_signature: 1,
-        is_published: 1,
-        display_order: 4
+        display_order: 18
       },
       {
         category_id: 1,
@@ -240,7 +384,7 @@ function runSeed() {
         image_url: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=80',
         is_signature: 0,
         is_published: 1,
-        display_order: 5
+        display_order: 19
       },
       // Camilan & Sate
       {
@@ -253,7 +397,7 @@ function runSeed() {
         image_url: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80',
         is_signature: 0,
         is_published: 1,
-        display_order: 6
+        display_order: 20
       },
       {
         category_id: 2,
@@ -265,7 +409,7 @@ function runSeed() {
         image_url: 'https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=800&q=80',
         is_signature: 0,
         is_published: 1,
-        display_order: 7
+        display_order: 21
       },
       {
         category_id: 2,
@@ -277,7 +421,7 @@ function runSeed() {
         image_url: 'https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=800&q=80',
         is_signature: 0,
         is_published: 1,
-        display_order: 8
+        display_order: 22
       },
       // Pembuka & Gorengan
       {
@@ -290,7 +434,7 @@ function runSeed() {
         image_url: 'https://images.unsplash.com/photo-1541832676-9b763b0239ab?auto=format&fit=crop&w=800&q=80',
         is_signature: 1,
         is_published: 1,
-        display_order: 9
+        display_order: 23
       },
       {
         category_id: 3,
@@ -302,21 +446,9 @@ function runSeed() {
         image_url: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=800&q=80',
         is_signature: 0,
         is_published: 1,
-        display_order: 10
+        display_order: 24
       },
       // Minuman
-      {
-        category_id: 4,
-        name: 'Wedang Uwuh Komplit Gula Batu',
-        slug: 'wedang-uwuh-komplit',
-        description: 'Racikan kayu secang merah, jahe emprit geprek, cengkeh, kapulaga, serai, daun kayu manis, dan gula batu asli. Hangat, wangi, menyehatkan tubuh.',
-        price: 10000,
-        price_confirmed: 1,
-        image_url: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=80',
-        is_signature: 1,
-        is_published: 1,
-        display_order: 11
-      },
       {
         category_id: 4,
         name: 'Kopi Klotok Gula Aren Cangkir Blirik',
@@ -327,7 +459,7 @@ function runSeed() {
         image_url: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80',
         is_signature: 1,
         is_published: 1,
-        display_order: 12
+        display_order: 25
       },
       {
         category_id: 4,
@@ -339,7 +471,7 @@ function runSeed() {
         image_url: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80',
         is_signature: 0,
         is_published: 1,
-        display_order: 13
+        display_order: 26
       },
       // Penutup
       {
@@ -352,7 +484,7 @@ function runSeed() {
         image_url: 'https://images.unsplash.com/photo-1528975604071-b4dc52a2d18c?auto=format&fit=crop&w=800&q=80',
         is_signature: 0,
         is_published: 1,
-        display_order: 14
+        display_order: 27
       },
       {
         category_id: 5,
@@ -364,7 +496,7 @@ function runSeed() {
         image_url: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80',
         is_signature: 1,
         is_published: 1,
-        display_order: 15
+        display_order: 28
       }
     ];
 
