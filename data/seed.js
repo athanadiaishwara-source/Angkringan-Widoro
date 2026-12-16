@@ -610,70 +610,7 @@ function runSeed() {
     console.log('⭐ 3 Testimoni terverifikasi ditambahkan.');
   }
 
-  // 10. Sample Inquiries
-  const checkInq = db.prepare('SELECT count(*) as count FROM inquiries').get();
-  if (checkInq.count === 0) {
-    const inquiries = [
-      {
-        inquiry_type: 'wedding',
-        customer_name: 'Bramantyo Wicaksono & Sekar Kinanthi',
-        whatsapp: '081298765432',
-        email: 'bram.wicaksono@gmail.com',
-        event_type: 'Pernikahan (Wedding)',
-        event_date: '2025-08-16',
-        guest_count: 250,
-        message: 'Halo Pengelola Angkringan Widoro, kami tertarik dengan Paket Kebon Widoro untuk rencana pernikahan di tanggal 16 Agustus 2025. Ingin konsultasi apakah tanggal tersebut masih tersedia dan bagaimana prosedur survei lokasi? Terima kasih.',
-        status: 'new',
-        notes: 'Calon pengantin dari Klaten Utara. Tertarik konsep perpaduan Joglo & Garden night.'
-      },
-      {
-        inquiry_type: 'wedding',
-        customer_name: 'Dimas Kurniawan',
-        whatsapp: '082133445566',
-        email: 'dimas.kurnia@yahoo.com',
-        event_type: 'Lamaran / Tunangan',
-        event_date: '2025-05-10',
-        guest_count: 80,
-        message: 'Selamat siang, kami merencanakan acara tunangan keluarga besar sekitar 80 orang di Joglo utama. Mohon info paket buffet dan sound system yang cocok.',
-        status: 'in_review',
-        notes: 'Sudah dihubungi via WA, menunggu konfirmasi susunan acara keluarga.'
-      },
-      {
-        inquiry_type: 'general',
-        customer_name: 'Hj. Siti Rahayu',
-        whatsapp: '085712345678',
-        email: 'siti.rahayu@outlook.com',
-        event_type: 'Reuni / Arisan Keluarga',
-        event_date: '2025-04-20',
-        guest_count: 40,
-        message: 'Mohon info pemesanan meja panjang untuk arisan trah keluarga besar hari Minggu siang. Apakah bisa request menu khusus Soto Kerbau dan Es Dawet?',
-        status: 'responded',
-        notes: 'Sudah dikonfirmasi siap dilayani di area Joglo sayap timur.'
-      }
-    ];
-
-    const insertInq = db.prepare(`
-      INSERT INTO inquiries (inquiry_type, customer_name, whatsapp, email, event_type, event_date, guest_count, message, status, notes)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `);
-
-    for (const inq of inquiries) {
-      insertInq.run(
-        inq.inquiry_type,
-        inq.customer_name,
-        inq.whatsapp,
-        inq.email,
-        inq.event_type,
-        inq.event_date,
-        inq.guest_count,
-        inq.message,
-        inq.status,
-        inq.notes
-      );
-    }
-    console.log('📬 3 Data pengajuan inquiry awal ditambahkan untuk pengujian admin.');
-  }
-
+  // 10. Inquiries dibiarkan kosong secara default agar hanya berisi data asli pengunjung
   console.log('🎉 Seeding database Angkringan Widoro selesai dengan sukses!');
 }
 
