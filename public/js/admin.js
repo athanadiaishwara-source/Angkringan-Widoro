@@ -1487,7 +1487,7 @@ const AdminApp = {
           <form id="cms-hero-form">
             <div class="form-group">
               <label class="form-label">Tagline Hero Banner</label>
-              <input type="text" name="tagline" class="form-control" value="${heroMeta.tagline || 'Nguliner Neng Kebon'}">
+              <input type="text" name="tagline" class="form-control" value="${heroMeta.tagline || 'Nguliner Nyang Kebon'}">
             </div>
             <div class="form-group">
               <label class="form-label">Judul Utama (Headline)</label>

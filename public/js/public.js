@@ -167,7 +167,7 @@ const PublicApp = {
   // 1. HOMEPAGE
   // ========================================================
   async renderHome(container) {
-    document.title = 'Angkringan Widoro — Nguliner Neng Kebon & Javanese Heritage Wedding Venue';
+    document.title = 'Angkringan Widoro — Nguliner Nyang Kebon & Javanese Heritage Wedding Venue';
 
     // Fetch required homepage data in parallel
     const [content, menuRes, packagesRes, galleryRes, testimonialsRes] = await Promise.all([
@@ -195,7 +195,7 @@ const PublicApp = {
         <div class="container hero-content">
           <div class="hero-tagline-badge">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-            ${heroMeta.tagline || 'Nguliner Neng Kebon'}
+            ${heroMeta.tagline || 'Nguliner Nyang Kebon'}
           </div>
           <h1 class="hero-title">${hero.title || 'Dimana Tradisi Bertemu Setiap Momen Berharga'}</h1>
           <p class="hero-lead">${hero.subtitle || 'Nikmati kehangatan cita rasa kuliner Jawa autentik dan rayakan momen istimewa Anda di pelukan keasrian Javanese Heritage.'}</p>
@@ -230,7 +230,7 @@ const PublicApp = {
                 <span class="experience-overlay-badge">Kuliner Otentik</span>
               </div>
               <div class="experience-body">
-                <h3 class="experience-title font-serif">Pengalaman Santap "Nguliner Neng Kebon"</h3>
+                <h3 class="experience-title font-serif">Pengalaman Santap "Nguliner Nyang Kebon"</h3>
                 <p class="experience-text">Nikmati sensasi bersantap santai di bawah rindangnya pepohonan dengan aneka menu tradisional khas angkringan, aneka nasi bungkus daun, sate rempah komplit, wedangan hangat, serta menu ikonik kami: <strong>Soto Kerbau Widoro</strong>.</p>
                 <ul class="experience-features">
                   <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Soto Kerbau rempah gurih khas legendaris</li>
@@ -411,7 +411,7 @@ const PublicApp = {
                 </div>
                 <div>
                   <h4 class="contact-item-title font-serif">Jam Operasional</h4>
-                  <p class="contact-item-text"><strong>Senin – Jumat:</strong> 10.00 – 22.00 WIB<br><strong>Sabtu – Minggu:</strong> 09.00 – 23.00 WIB</p>
+                  <p class="contact-item-text"><strong>Senin – Sabtu:</strong> 09.00 – 17.00 WIB</p>
                 </div>
               </div>
 
@@ -447,7 +447,7 @@ const PublicApp = {
   // 2. PAGE: ABOUT US
   // ========================================================
   async renderAbout(container) {
-    document.title = 'Tentang Kami — Angkringan Widoro ("Nguliner Neng Kebon")';
+    document.title = 'Tentang Kami — Angkringan Widoro ("Nguliner Nyang Kebon")';
 
     const content = await API.get('/content').catch(() => ({}));
     const about = content.about || {};
@@ -459,7 +459,7 @@ const PublicApp = {
           <div class="section-header">
             <span class="badge-heritage">Kisah & Filosofi</span>
             <h1 class="section-title">${about.title || 'Kisah Angkringan Widoro'}</h1>
-            <p class="section-subtitle">${about.subtitle || 'Nguliner Neng Kebon: Harmoni Cita Rasa Tradisi, Nuansa Joglo, dan Kesejukan Alam Klaten'}</p>
+            <p class="section-subtitle">${about.subtitle || 'Nguliner Nyang Kebon: Harmoni Cita Rasa Tradisi, Nuansa Joglo, dan Kesejukan Alam Klaten'}</p>
           </div>
 
           <div style="margin-bottom: var(--spacing-2xl); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-heritage);">
@@ -472,7 +472,7 @@ const PublicApp = {
 
           <!-- Nilai-Nilai & Konsep -->
           <div style="background-color: #fff; border-radius: var(--radius-lg); padding: var(--spacing-2xl); border: 1px solid var(--color-border-subtle); box-shadow: var(--shadow-sm); margin-bottom: var(--spacing-3xl);">
-            <h3 class="font-serif" style="font-size: 1.5rem; margin-bottom: 16px; color: var(--color-dark-walnut);">Konsep "Nguliner Neng Kebon"</h3>
+            <h3 class="font-serif" style="font-size: 1.5rem; margin-bottom: 16px; color: var(--color-dark-walnut);">Konsep "Nguliner Nyang Kebon"</h3>
             <p style="color: var(--color-charcoal-muted); margin-bottom: 20px;">
               Konsep ini lahir dari kerinduan akan suasana makan yang hangat, santai, dan tidak terburu-buru. Berbeda dari angkringan konvensional yang kerap berhimpitan di tepi jalan, Angkringan Widoro menghadirkan:
             </p>
@@ -1000,8 +1000,7 @@ const PublicApp = {
                 <div>
                   <h4 class="contact-item-title font-serif">Waktu Operasional</h4>
                   <p class="contact-item-text">
-                    <strong>Senin – Jumat:</strong> 10.00 – 22.00 WIB<br>
-                    <strong>Sabtu – Minggu:</strong> 09.00 – 23.00 WIB
+                    <strong>Senin – Sabtu:</strong> 09.00 – 17.00 WIB
                   </p>
                 </div>
               </div>
@@ -1011,9 +1010,11 @@ const PublicApp = {
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
                 </div>
                 <div>
-                  <h4 class="contact-item-title font-serif">Media Sosial</h4>
+                  <h4 class="contact-item-title font-serif">Media Sosial & Email</h4>
                   <p class="contact-item-text">
-                    Instagram: <a href="https://instagram.com/angkringanwidoro" target="_blank" style="font-weight: 700;">@angkringanwidoro</a>
+                    Instagram: <a href="https://instagram.com/angkringan_widoro" target="_blank" style="font-weight: 700;">@angkringan_widoro</a><br>
+                    TikTok: <a href="https://www.tiktok.com/@angkringanwidoro" target="_blank" style="font-weight: 700;">@angkringanwidoro</a><br>
+                    Email: <a href="mailto:angkringanwidoro@gmail.com" style="font-weight: 700;">angkringanwidoro@gmail.com</a>
                   </p>
                 </div>
               </div>

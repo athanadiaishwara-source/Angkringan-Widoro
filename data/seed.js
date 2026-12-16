@@ -50,13 +50,13 @@ function runSeed() {
       subtitle: 'Nikmati kehangatan cita rasa kuliner Jawa autentik dan rayakan momen istimewa Anda di pelukan keasrian Javanese Heritage.',
       content: 'Selamat datang di Angkringan Widoro, tempat di mana rasa, budaya, dan kenangan berpadu indah di bawah naungan Joglo dan rindangnya kebon Klaten.',
       metadata_json: JSON.stringify({
-        tagline: 'Nguliner Neng Kebon',
-        sub_tagline: 'A Taste of Tradition, A Place for Memories',
+        tagline: 'Nguliner Nyang Kebon',
+        sub_tagline: 'Nguliner Nyang Kebon',
         cta_restaurant_text: 'Jelajahi Menu & Restoran',
         cta_restaurant_link: '/restaurant',
         cta_wedding_text: 'Temukan Wedding Venue',
         cta_wedding_link: '/wedding-venue',
-        hero_badge: 'Javanese Heritage • Nguliner Neng Kebon'
+        hero_badge: 'Javanese Heritage • Nguliner Nyang Kebon'
       })
     },
     {
@@ -114,11 +114,13 @@ function runSeed() {
         postal_code: '57423',
         whatsapp: '6282324245540',
         whatsapp_display: '+62 823-2424-5540',
-        instagram: '@angkringanwidoro',
-        instagram_url: 'https://instagram.com/angkringanwidoro',
-        email: 'info@angkringanwidoro.com',
-        operating_hours_weekdays: 'Senin - Jumat: 10.00 - 22.00 WIB',
-        operating_hours_weekends: 'Sabtu - Minggu: 09.00 - 23.00 WIB',
+        instagram: '@angkringan_widoro',
+        instagram_url: 'https://instagram.com/angkringan_widoro',
+        tiktok: '@angkringanwidoro',
+        tiktok_url: 'https://www.tiktok.com/@angkringanwidoro',
+        email: 'angkringanwidoro@gmail.com',
+        operating_hours_weekdays: 'Senin - Sabtu: 09.00 - 17.00 WIB',
+        operating_hours_weekends: '',
         google_maps_url: 'https://maps.google.com/?q=Angkringan+Widoro+Klaten'
       })
     }
