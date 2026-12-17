@@ -357,7 +357,7 @@ function runSeed() {
         description: 'Nasi pulen hangat khas angkringan dibungkus daun pisang segar dengan topping sambal teri gurih bercitarasa pedas manis yang melegenda.',
         price: 5000,
         price_confirmed: 1,
-        image_url: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80',
+        image_url: '/images/menu-nasi-kucing.jpg',
         is_signature: 0,
         is_published: 1,
         display_order: 17
