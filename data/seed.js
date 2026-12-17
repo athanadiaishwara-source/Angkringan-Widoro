@@ -394,7 +394,7 @@ function runSeed() {
         description: 'Tusukan telur puyuh bacem dengan bumbu gula kelapa dan ketumbar gurih legit meresap sempurna hingga ke kuning telur.',
         price: 4500,
         price_confirmed: 1,
-        image_url: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80',
+        image_url: '/images/menu-sate-telur-puyuh.jpg',
         is_signature: 0,
         is_published: 1,
         display_order: 20
