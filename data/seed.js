@@ -443,7 +443,7 @@ function runSeed() {
         description: 'Gorengan bakwan renyah dengan isian sayur mayur segar (wortel, kubis, seledri), kriuk gurih pas untuk teman santai neng kebon.',
         price: 10000,
         price_confirmed: 1,
-        image_url: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=800&q=80',
+        image_url: '/images/menu-bakwan-sayur.jpg',
         is_signature: 0,
         is_published: 1,
         display_order: 24
