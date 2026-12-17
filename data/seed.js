@@ -468,7 +468,7 @@ function runSeed() {
         description: 'Jamu beras kencur alami racikan sendiri beraroma kencur segar dan asam jawa, disajikan dingin dengan es batu kristal. Segar dan melegakan tenggorokan.',
         price: 10000,
         price_confirmed: 1,
-        image_url: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80',
+        image_url: '/images/menu-es-beras-kencur.jpg',
         is_signature: 0,
         is_published: 1,
         display_order: 26
