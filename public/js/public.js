@@ -765,6 +765,86 @@ const PublicApp = {
             </div>
           </div>
 
+          <!-- MENU WEDDING: PAKET PRASMANAN & STREET FOOD -->
+          <div style="margin-bottom: var(--spacing-4xl);">
+            <div class="section-header" style="margin-bottom: var(--spacing-2xl);">
+              <span class="badge-heritage">Menu Wedding Angkringan Widoro</span>
+              <h3 class="section-title" style="font-size: 2rem;">Paket Prasmanan & Menu Street Food</h3>
+              <p class="section-subtitle">Melayani Wedding, Kumpul Keluarga / Arisan, Reuni, serta Partai Besar maupun Kecil.</p>
+            </div>
+
+            <!-- 3 Paket Prasmanan -->
+            <div class="packages-grid" style="margin-bottom: var(--spacing-2xl);">
+              <!-- Paket Widoro 1 -->
+              <div class="package-card">
+                <h3 class="package-name font-serif">Paket Widoro 1</h3>
+                <div class="package-pax-badge">Prasmanan Wedding</div>
+                <div class="package-price-wrap">
+                  <div class="package-price-num">Rp 32.000</div>
+                  <span style="font-size: 0.82rem; color: var(--color-charcoal-muted);">per pax (32K)</span>
+                </div>
+                <div style="font-size: 0.9rem; color: var(--color-charcoal); line-height: 1.65; flex-grow: 1; margin-bottom: var(--spacing-lg);">
+                  <p style="margin-bottom: 8px;"><strong>Minum:</strong> Teh Manis, Air Putih Mineral</p>
+                  <p style="margin-bottom: 8px;"><strong>Snack 2 Macam:</strong> Sosis Solo / Kacang, Roti Mandarin</p>
+                  <p style="margin-bottom: 8px;"><strong>Menu Utama:</strong> Nasi Putih, Sop Manten, Bestik, Sambel Goreng Krecek, Ca Sayur, Acar, Kerupuk</p>
+                  <p style="margin-bottom: 0;"><strong>Penutup:</strong> Es Buah / Es Cream</p>
+                </div>
+                <a href="#wedding-inquiry-section" class="btn btn-outline" onclick="PublicApp.prefillPackage('Paket Prasmanan Widoro 1 (32K/pax)')">Pilih Paket Widoro 1</a>
+              </div>
+
+              <!-- Paket Widoro 2 -->
+              <div class="package-card featured">
+                <div class="package-featured-badge">Favorit</div>
+                <h3 class="package-name font-serif">Paket Widoro 2</h3>
+                <div class="package-pax-badge">Prasmanan Wedding</div>
+                <div class="package-price-wrap">
+                  <div class="package-price-num">Rp 35.000</div>
+                  <span style="font-size: 0.82rem; color: var(--color-charcoal-muted);">per pax (35K)</span>
+                </div>
+                <div style="font-size: 0.9rem; color: var(--color-charcoal); line-height: 1.65; flex-grow: 1; margin-bottom: var(--spacing-lg);">
+                  <p style="margin-bottom: 8px;"><strong>Minum:</strong> Teh Manis, Air Putih Mineral</p>
+                  <p style="margin-bottom: 8px;"><strong>Snack 2 Macam:</strong> Sosis Solo / Kacang, Roti Mandarin</p>
+                  <p style="margin-bottom: 8px;"><strong>Menu Utama:</strong> Nasi Putih, Sop Manten, Rica Ayam, Sambel Goreng Krecek, Ca Sayur, Acar, Kerupuk</p>
+                  <p style="margin-bottom: 0;"><strong>Penutup:</strong> Buah Potong, Es Buah / Es Cream</p>
+                </div>
+                <a href="#wedding-inquiry-section" class="btn btn-primary" onclick="PublicApp.prefillPackage('Paket Prasmanan Widoro 2 (35K/pax)')">Pilih Paket Widoro 2</a>
+              </div>
+
+              <!-- Paket Widoro 3 -->
+              <div class="package-card">
+                <h3 class="package-name font-serif">Paket Widoro 3</h3>
+                <div class="package-pax-badge">Prasmanan Wedding Lengkap</div>
+                <div class="package-price-wrap">
+                  <div class="package-price-num">Rp 40.000</div>
+                  <span style="font-size: 0.82rem; color: var(--color-charcoal-muted);">per pax (40K)</span>
+                </div>
+                <div style="font-size: 0.9rem; color: var(--color-charcoal); line-height: 1.65; flex-grow: 1; margin-bottom: var(--spacing-lg);">
+                  <p style="margin-bottom: 8px;"><strong>Minum:</strong> Teh Manis, Air Putih Mineral</p>
+                  <p style="margin-bottom: 8px;"><strong>Snack 2 Macam:</strong> Sosis Solo / Kacang, Roti Mandarin</p>
+                  <p style="margin-bottom: 8px;"><strong>Menu Utama:</strong> Nasi Putih, Sop Manten, Bestik, Ca Sayur, Gurameh Fillet, Sambel Goreng Krecek, Sambal, Lalapan, Kerupuk</p>
+                  <p style="margin-bottom: 0;"><strong>Penutup:</strong> Es Buah / Es Cream</p>
+                </div>
+                <a href="#wedding-inquiry-section" class="btn btn-outline" onclick="PublicApp.prefillPackage('Paket Prasmanan Widoro 3 (40K/pax)')">Pilih Paket Widoro 3</a>
+              </div>
+            </div>
+
+            <!-- Menu Street Food / Gubukan -->
+            <div style="background-color: #fff; border-radius: var(--radius-lg); padding: var(--spacing-2xl); border: 1px solid var(--color-border-subtle); box-shadow: var(--shadow-sm); max-width: 780px; margin: 0 auto;">
+              <h4 class="font-serif" style="font-size: 1.45rem; color: var(--color-dark-walnut); text-align: center; margin-bottom: var(--spacing-lg);">Menu Street Food (Gubukan Wedding)</h4>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 28px; font-size: 0.95rem;">
+                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--color-border-subtle);"><span>1. Soto Kebo</span><strong style="color: var(--color-dark-walnut);">Rp 7.000</strong></div>
+                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--color-border-subtle);"><span>2. Pempek</span><strong style="color: var(--color-dark-walnut);">Rp 7.000</strong></div>
+                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--color-border-subtle);"><span>3. Tahu Gejrot</span><strong style="color: var(--color-dark-walnut);">Rp 5.000</strong></div>
+                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--color-border-subtle);"><span>4. Dimsum</span><strong style="color: var(--color-dark-walnut);">Rp 6.000</strong></div>
+                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--color-border-subtle);"><span>5. Es Kuwut</span><strong style="color: var(--color-dark-walnut);">Rp 6.000</strong></div>
+                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--color-border-subtle);"><span>6. Es Cream</span><strong style="color: var(--color-dark-walnut);">Rp 4.000</strong></div>
+                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--color-border-subtle);"><span>7. Es Cendol</span><strong style="color: var(--color-dark-walnut);">Rp 4.000</strong></div>
+                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--color-border-subtle);"><span>8. Sushi</span><strong style="color: var(--color-dark-walnut);">Rp 6.000</strong></div>
+                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--color-border-subtle);"><span>9. Siomay</span><strong style="color: var(--color-dark-walnut);">Rp 7.000</strong></div>
+              </div>
+            </div>
+          </div>
+
           <!-- WEDDING INQUIRY FORM -->
           <div id="wedding-inquiry-section" class="inquiry-box">
             <div class="section-header" style="margin-bottom: var(--spacing-xl);">
