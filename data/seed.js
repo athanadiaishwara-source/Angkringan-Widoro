@@ -481,7 +481,7 @@ function runSeed() {
         description: 'Pisang kepok matang pohon dipanggang wangi berkaramel, diberi taburan keju cheddar parut melimpah, meses cokelat Belanda, dan susu kental manis.',
         price: 15000,
         price_confirmed: 1,
-        image_url: 'https://images.unsplash.com/photo-1528975604071-b4dc52a2d18c?auto=format&fit=crop&w=800&q=80',
+        image_url: '/images/menu-pisang-bakar.jpg',
         is_signature: 0,
         is_published: 1,
         display_order: 27
