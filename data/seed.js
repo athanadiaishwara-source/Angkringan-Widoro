@@ -406,7 +406,7 @@ function runSeed() {
         description: 'Sate usus bersih empuk dibumbui kunyit dan serai wangi, dipanggang sebentar untuk aroma bakaran yang menggugah selera.',
         price: 4000,
         price_confirmed: 1,
-        image_url: 'https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=800&q=80',
+        image_url: '/images/menu-sate-usus.jpg',
         is_signature: 0,
         is_published: 1,
         display_order: 21
