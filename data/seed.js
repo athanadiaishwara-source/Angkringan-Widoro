@@ -493,7 +493,7 @@ function runSeed() {
         description: 'Cendol lembut wangi daun suji berpadu santan kelapa gurih segar, kinca gula kelapa Klaten kental, dan potongan buah nangka harum manis.',
         price: 12000,
         price_confirmed: 1,
-        image_url: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80',
+        image_url: '/images/menu-es-dawet-nangka.jpg',
         is_signature: 1,
         is_published: 1,
         display_order: 28
