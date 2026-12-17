@@ -431,7 +431,7 @@ function runSeed() {
         description: 'Tempe berbalut adonan tepung beras dan daun bawang gurih lembut khas Banyumasan, digoreng setengah matang disajikan dengan cabai rawit hijau dan sambal kecap pedas.',
         price: 12000,
         price_confirmed: 1,
-        image_url: 'https://images.unsplash.com/photo-1541832676-9b763b0239ab?auto=format&fit=crop&w=800&q=80',
+        image_url: '/images/menu-tempe-mendoan.jpg',
         is_signature: 1,
         is_published: 1,
         display_order: 23
