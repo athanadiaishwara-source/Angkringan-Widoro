@@ -418,7 +418,7 @@ function runSeed() {
         description: 'Kulit ayam krispi gurih dengan olesan bumbu bakar manis gurih yang membuat ketagihan.',
         price: 4000,
         price_confirmed: 1,
-        image_url: 'https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=800&q=80',
+        image_url: '/images/menu-sate-kulit.jpg',
         is_signature: 0,
         is_published: 1,
         display_order: 22
