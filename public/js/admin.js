@@ -789,11 +789,8 @@ const AdminApp = {
         <div class="form-group">
           <label class="form-label">Kategori Galeri <span class="req">*</span></label>
           <select name="category" class="form-control" required>
-            <option value="interior">Interior Joglo</option>
             <option value="food">Makanan & Minuman</option>
-            <option value="atmosphere">Suasana Kebun & Angkringan</option>
             <option value="wedding">Pernikahan & Acara</option>
-            <option value="venue">Detail Venue</option>
           </select>
         </div>
 

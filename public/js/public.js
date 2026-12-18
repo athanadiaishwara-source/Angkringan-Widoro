@@ -1039,11 +1039,8 @@ const PublicApp = {
           <!-- Category Filter Bar -->
           <div class="menu-filter-bar" id="gallery-category-filters">
             <button class="menu-filter-btn active" data-cat="all">Semua Foto</button>
-            <button class="menu-filter-btn" data-cat="interior">Interior Joglo</button>
             <button class="menu-filter-btn" data-cat="food">Makanan & Minuman</button>
-            <button class="menu-filter-btn" data-cat="atmosphere">Suasana Kebun & Angkringan</button>
             <button class="menu-filter-btn" data-cat="wedding">Pernikahan & Acara</button>
-            <button class="menu-filter-btn" data-cat="venue">Detail Venue</button>
           </div>
 
           <div class="gallery-grid" id="gallery-items-grid">
