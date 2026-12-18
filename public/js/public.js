@@ -185,7 +185,50 @@ const PublicApp = {
           header.classList.remove('scrolled');
         }
       }
+      const backToTop = document.getElementById('back-to-top-btn');
+      if (backToTop) {
+        if (window.scrollY > 360) {
+          backToTop.classList.add('visible');
+        } else {
+          backToTop.classList.remove('visible');
+        }
+      }
     });
+
+    const backToTop = document.getElementById('back-to-top-btn');
+    if (backToTop) {
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+  },
+
+  copyAddress(btnEl) {
+    const addr = (this.cachedData.contactMeta && this.cachedData.contactMeta.address)
+      || 'Cantelan, Desa Ketandan, Kec. Klaten Utara, Kab. Klaten, Jawa Tengah (Belakang Pabrik Vanili) — 8J4M+XR Ketandan';
+    const done = () => {
+      if (!btnEl) return;
+      const orig = btnEl.innerHTML;
+      btnEl.innerHTML = '✓ Alamat Tersalin';
+      setTimeout(() => { btnEl.innerHTML = orig; }, 2200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(addr).then(done).catch(done);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = addr;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+      done();
+    }
+  },
+
+  toggleFaq(btnEl) {
+    const item = btnEl && btnEl.closest('.faq-item');
+    if (!item) return;
+    item.classList.toggle('open');
   },
 
   navigateTo(path) {
@@ -284,7 +327,9 @@ const PublicApp = {
       '.inquiry-box',
       '.map-container',
       '.about-card',
-      '.venue-highlight-card'
+      '.venue-highlight-card',
+      '.stat-item',
+      '.faq-item'
     ].join(', ');
 
     const targets = Array.from(rootEl.querySelectorAll(selector)).filter(el => !el.closest('.hero'));
@@ -385,6 +430,26 @@ const PublicApp = {
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
               Temukan Wedding Venue
             </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- HIGHLIGHT STATS STRIP -->
+      <section class="stats-strip">
+        <div class="container">
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-value">★ 4,5 / 5</div>
+              <div class="stat-label">375+ Ulasan Google Maps</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">Hingga 1.000 Tamu</div>
+              <div class="stat-label">Kapasitas Venue Wedding Outdoor</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">Start From Rp 7 Jt</div>
+              <div class="stat-label">Paket Venue Wedding & Prasmanan</div>
+            </div>
           </div>
         </div>
       </section>
@@ -1020,6 +1085,45 @@ const PublicApp = {
             </div>
           </div>
 
+          <!-- FAQ WEDDING VENUE -->
+          <div class="faq-section">
+            <div class="section-header" style="margin-bottom: var(--spacing-xl);">
+              <span class="badge-heritage">Pertanyaan Umum</span>
+              <h3 class="section-title" style="font-size: 1.8rem;">FAQ Venue Wedding Outdoor</h3>
+              <p class="section-subtitle" style="font-size: 0.95rem;">Jawaban cepat seputar survei lokasi, fasilitas, dan pemesanan tanggal di Angkringan Widoro.</p>
+            </div>
+            <div class="faq-list">
+              <div class="faq-item">
+                <button type="button" class="faq-question" onclick="PublicApp.toggleFaq(this)">
+                  <span>Apakah bisa melakukan survei lokasi terlebih dahulu sebelum booking?</span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="faq-answer">Tentu bisa! Anda dapat berkunjung langsung pada jam operasional (Senin – Sabtu, 09.00 – 17.00 WIB) atau membuat janji survei terlebih dahulu melalui WhatsApp agar tim kami siap mendampingi.</div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-question" onclick="PublicApp.toggleFaq(this)">
+                  <span>Berapa kapasitas maksimal tamu dan apakah area parkirnya luas?</span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="faq-answer">Area outdoor dan Joglo Angkringan Widoro mampu menampung hingga 1.000 tamu undangan, lengkap dengan area parkir gratis yang luas serta dukungan keamanan untuk kenyamanan tamu.</div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-question" onclick="PublicApp.toggleFaq(this)">
+                  <span>Apa saja yang sudah termasuk dalam paket Start From Rp 7 Juta?</span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="faq-answer">Paket sudah mencakup 100 pax prasmanan, 70 kursi tamu, ruang rias, kamar mandi, mushola, area parkir gratis, keamanan, sound system &amp; wireless mic, meja penerima tamu &amp; buku tamu, serta meja seserahan.</div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-question" onclick="PublicApp.toggleFaq(this)">
+                  <span>Apakah formulir Wedding Inquiry langsung mengunci tanggal acara?</span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                <div class="faq-answer">Formulir Wedding Inquiry berfungsi untuk pengecekan ketersediaan tanggal dan konsultasi awal. Pengelola kami akan menghubungi Anda via WhatsApp untuk konfirmasi jadwal dan detail reservasi.</div>
+              </div>
+            </div>
+          </div>
+
           <!-- WEDDING INQUIRY FORM -->
           <div id="wedding-inquiry-section" class="inquiry-box">
             <div class="section-header" style="margin-bottom: var(--spacing-xl);">
@@ -1242,6 +1346,16 @@ const PublicApp = {
                   <p class="contact-item-text">
                     ${contactMeta.address || 'Cantelan, Desa Ketandan, Kec. Klaten Utara, Kab. Klaten, Jawa Tengah (Belakang Pabrik Vanili) — Kode Pos 57423'}
                   </p>
+                  <div class="address-actions">
+                    <button type="button" class="btn-copy-address" onclick="PublicApp.copyAddress(this)">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                      Salin Alamat
+                    </button>
+                    <a href="https://maps.google.com/?q=8J4M%2BXR+Ketandan,+Kabupaten+Klaten,+Jawa+Tengah" target="_blank" class="btn-copy-address">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                      Buka di Google Maps
+                    </a>
+                  </div>
                 </div>
               </div>
 
