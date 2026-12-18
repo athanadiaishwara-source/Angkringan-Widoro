@@ -609,7 +609,7 @@ const PublicApp = {
 
             <div class="map-embed-wrap">
               <iframe 
-                src="https://maps.google.com/maps?q=Cantelan%20Ketandan%20Klaten%20Utara&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                src="https://maps.google.com/maps?q=8J4M%2BXR%20Ketandan%2C%20Kabupaten%20Klaten%2C%20Jawa%20Tengah&t=&z=17&ie=UTF8&iwloc=&output=embed" 
                 allowfullscreen="" 
                 loading="lazy">
               </iframe>
@@ -1339,7 +1339,7 @@ const PublicApp = {
             <h3 class="font-serif" style="font-size: 1.6rem; color: var(--color-dark-walnut); margin-bottom: 16px; text-align: center;">Peta Lokasi Angkringan Widoro</h3>
             <div class="map-embed-wrap">
               <iframe 
-                src="https://maps.google.com/maps?q=Cantelan%20Ketandan%20Klaten%20Utara&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                src="https://maps.google.com/maps?q=8J4M%2BXR%20Ketandan%2C%20Kabupaten%20Klaten%2C%20Jawa%20Tengah&t=&z=17&ie=UTF8&iwloc=&output=embed" 
                 allowfullscreen="" 
                 loading="lazy">
               </iframe>

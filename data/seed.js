@@ -121,7 +121,7 @@ function runSeed() {
         email: 'angkringanwidoro@gmail.com',
         operating_hours_weekdays: 'Senin - Sabtu: 09.00 - 17.00 WIB',
         operating_hours_weekends: '',
-        google_maps_url: 'https://maps.google.com/?q=Angkringan+Widoro+Klaten'
+        google_maps_url: 'https://maps.google.com/?q=8J4M%2BXR+Ketandan,+Kabupaten+Klaten,+Jawa+Tengah'
       })
     }
   ];
