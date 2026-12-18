@@ -712,6 +712,14 @@ function runSeed() {
         rating: 5,
         event_date: 'Google Maps',
         is_published: 1
+      },
+      {
+        customer_name: 'Kirana Rara',
+        customer_role_or_event: 'Google Local Guide • Ulasan Google Maps',
+        quote: 'Namanya "Angkringan" tapi ternyata Resto! Tempatnya luas, cocok buat rame-rame atau rombongan. Suasana adem & sejuk karena banyak pohon rindang, kental nuansa alam. Ada tempat duduk indoor & outdoor, joglo, tempat karaoke, ruang meeting dengan proyektor, dan kolam ikan yang syahdu. Menu komplit dari tradisional sampai kekinian, enak, harga standar, pelayanan sopan & ramah, bisa cash maupun QRIS.',
+        rating: 5,
+        event_date: 'Google Maps',
+        is_published: 1
       }
     ];
 
