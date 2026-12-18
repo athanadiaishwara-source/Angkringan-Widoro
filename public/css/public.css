@@ -354,15 +354,55 @@ img {
   overflow: hidden;
 }
 
-.hero-background {
+.hero-background,
+.hero-slides {
   position: absolute;
   inset: 0;
-  background-image: url('/images/wedding-akad-joglo.jpg');
+  overflow: hidden;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
   background-size: cover;
   background-position: center;
-  filter: brightness(0.38);
-  transform: scale(1.02);
-  transition: transform 10s ease;
+  filter: brightness(0.42);
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 1.4s ease-in-out, transform 6.5s ease-out;
+  will-change: opacity, transform;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-slide-dots {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  gap: 10px;
+}
+
+.hero-slide-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(247, 243, 234, 0.7);
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.35s ease;
+}
+
+.hero-slide-dot.active {
+  width: 28px;
+  background: var(--color-warm-cream);
+  border-color: var(--color-warm-cream);
 }
 
 .hero-content {

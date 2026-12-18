@@ -6,6 +6,7 @@
 const PublicApp = {
   currentPath: window.location.pathname,
   cachedData: {},
+  heroSlideTimer: null,
 
   init() {
     this.setupNavigation();
@@ -120,6 +121,11 @@ const PublicApp = {
   },
 
   async renderPage(path) {
+    if (this.heroSlideTimer) {
+      clearInterval(this.heroSlideTimer);
+      this.heroSlideTimer = null;
+    }
+
     // If an /admin route is being requested on the public template, forward to admin template
     if (path.startsWith('/admin')) {
       window.location.replace('/admin/index.html?route=' + encodeURIComponent(path));
@@ -188,10 +194,27 @@ const PublicApp = {
     const galleryItems = galleryRes.data || [];
     const testimonials = testimonialsRes.data || [];
 
+    const heroSlides = [
+      '/images/wedding/momen-akad-joglo.jpg',
+      '/images/wedding/pelaminan-outdoor.jpg',
+      '/images/wedding/pengantin-outdoor-widoro.jpg',
+      '/images/wedding/prasmanan-kebon.jpg',
+      '/images/wedding/gerbang-masuk-outdoor.jpg'
+    ];
+
     container.innerHTML = `
       <!-- HERO SECTION -->
       <section class="hero-section">
-        <div class="hero-background"></div>
+        <div class="hero-slides" id="hero-slides">
+          ${heroSlides.map((src, idx) => `
+            <div class="hero-slide ${idx === 0 ? 'active' : ''}" style="background-image: url('${src}');${idx === 2 ? ' background-position: center 20%;' : ''}"></div>
+          `).join('')}
+        </div>
+        <div class="hero-slide-dots" id="hero-slide-dots" aria-label="Navigasi foto beranda">
+          ${heroSlides.map((_, idx) => `
+            <button type="button" class="hero-slide-dot ${idx === 0 ? 'active' : ''}" data-slide="${idx}" aria-label="Foto ${idx + 1}"></button>
+          `).join('')}
+        </div>
         <div class="container hero-content">
           <div class="hero-tagline-badge">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
@@ -441,6 +464,35 @@ const PublicApp = {
         </div>
       </section>
     `;
+
+    // Start Hero Fade-In Slideshow
+    const slideEls = container.querySelectorAll('.hero-slide');
+    const dotEls = container.querySelectorAll('.hero-slide-dot');
+    if (slideEls.length > 1) {
+      let currentSlide = 0;
+      const showSlide = (idx) => {
+        slideEls.forEach((el, i) => el.classList.toggle('active', i === idx));
+        dotEls.forEach((dot, i) => dot.classList.toggle('active', i === idx));
+        currentSlide = idx;
+      };
+
+      const startTimer = () => {
+        if (this.heroSlideTimer) clearInterval(this.heroSlideTimer);
+        this.heroSlideTimer = setInterval(() => {
+          showSlide((currentSlide + 1) % slideEls.length);
+        }, 5000);
+      };
+
+      dotEls.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const idx = parseInt(dot.getAttribute('data-slide'), 10);
+          showSlide(idx);
+          startTimer();
+        });
+      });
+
+      startTimer();
+    }
   },
 
   // ========================================================
