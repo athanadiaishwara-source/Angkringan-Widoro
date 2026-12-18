@@ -478,12 +478,12 @@ const PublicApp = {
       <section class="section section-cream">
         <div class="container">
           <div class="section-header">
-            <span class="badge-heritage">Ulasan Terpercaya</span>
+            <span class="badge-heritage">★ 4,5 / 5 • 375 Ulasan Google Maps</span>
             <h2 class="section-title">Apa Kata Mereka?</h2>
-            <p class="section-subtitle">Pengalaman nyata dari para tamu santap dan pasangan pengantin yang merayakan momen bahagia bersama kami.</p>
+            <p class="section-subtitle">Ulasan asli dari pengunjung yang telah menikmati suasana kebon asri dan kuliner Angkringan Widoro.</p>
           </div>
 
-          <div class="testimonials-grid">
+          <div class="testimonials-grid" style="${testimonials.length === 1 ? 'grid-template-columns: minmax(300px, 680px); justify-content: center;' : ''}">
             ${testimonials.map(t => `
               <div class="testimonial-card">
                 <div class="testimonial-stars">

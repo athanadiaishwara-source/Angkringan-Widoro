@@ -701,32 +701,16 @@ function runSeed() {
     console.log('🖼️ Foto galeri asli & kuliner ditambahkan.');
   }
 
-  // 9. Testimonials
+  // 9. Testimonials (Ulasan Asli Google Maps)
   const checkTest = db.prepare('SELECT count(*) as count FROM testimonials').get();
   if (checkTest.count === 0) {
     const testimonials = [
       {
-        customer_name: 'Aditya Pratama & Dian Larasati',
-        customer_role_or_event: 'Pengantin Resepsi Pernikahan (Paket Kebon Widoro)',
-        quote: 'Pernikahan kami di Angkringan Widoro benar-benar seperti di negeri dongeng Jawa. Suasana Joglonya megah tapi tetap hangat, halaman kebonnya rindang sekali, dan tamu-tamu kami tidak henti-hentinya memuji kelezatan Soto Kerbau dan gubukan wedangannya. Pelayanan pengelolanya sangat ramah dan kooperatif!',
+        customer_name: 'Pamungkas',
+        customer_role_or_event: 'Google Local Guide • Ulasan Google Maps',
+        quote: 'Tempat nyaman, cocok untuk nongkrong atau ngobrol santai bareng teman. Banyak bangku tersedia, ada yang di dalam dan ada yang di luar beratap langit di bawah pohon rindang. Luas tempatnya, parkir memadai, makanan enak, harga juga standar, dan pelayanan selalu ramah.',
         rating: 5,
-        event_date: 'Oktober 2024',
-        is_published: 1
-      },
-      {
-        customer_name: 'Bambang Sudibyo, S.E.',
-        customer_role_or_event: 'Koordinator Reuni Alumni SMA 1 Klaten',
-        quote: 'Tempat paling pas di Klaten untuk kumpul ramai-ramai! Konsep "Nguliner Neng Kebon" bikin suasana santai dan tidak kaku. Area parkir sangat lapang, musholanya bersih, dan menu makanannya variatif dari yang murah meriah khas angkringan sampai hidangan berat yang nikmat.',
-        rating: 5,
-        event_date: 'November 2024',
-        is_published: 1
-      },
-      {
-        customer_name: 'Ratna Ayu Kusuma',
-        customer_role_or_event: 'Pelanggan Kuliner Keluarga (Solo)',
-        quote: 'Jauh-jauh dari Solo sengaja mampir ke Cantelan Klaten demi mencicipi Soto Kerbaunya. Kuahnya benar-benar gurih rempah asli, dagingnya empuk banget. Anak-anak juga betah karena tempatnya luas, ada kebon asri, suasananya sejuk tidak gerah sama sekali.',
-        rating: 5,
-        event_date: 'Desember 2024',
+        event_date: 'Google Maps',
         is_published: 1
       }
     ];
