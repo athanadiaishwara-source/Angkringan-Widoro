@@ -196,10 +196,12 @@ const PublicApp = {
 
     const heroSlides = [
       '/images/wedding/momen-akad-joglo.jpg',
+      '/images/menu-udang-asam-manis.jpg',
       '/images/wedding/pelaminan-outdoor.jpg',
+      '/images/menu-cumi-asam-manis.jpg',
       '/images/wedding/pengantin-outdoor-widoro.jpg',
-      '/images/wedding/prasmanan-kebon.jpg',
-      '/images/wedding/gerbang-masuk-outdoor.jpg'
+      '/images/menu-wedang-uwuh.jpg',
+      '/images/wedding/prasmanan-kebon.jpg'
     ];
 
     container.innerHTML = `
@@ -207,7 +209,7 @@ const PublicApp = {
       <section class="hero-section">
         <div class="hero-slides" id="hero-slides">
           ${heroSlides.map((src, idx) => `
-            <div class="hero-slide ${idx === 0 ? 'active' : ''}" style="background-image: url('${src}');${idx === 2 ? ' background-position: center 20%;' : ''}"></div>
+            <div class="hero-slide ${idx === 0 ? 'active' : ''}" style="background-image: url('${src}');${src.includes('pengantin-outdoor') ? ' background-position: center 20%;' : ''}"></div>
           `).join('')}
         </div>
         <div class="hero-slide-dots" id="hero-slide-dots" aria-label="Navigasi foto beranda">
