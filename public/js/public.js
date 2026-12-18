@@ -7,6 +7,7 @@ const PublicApp = {
   currentPath: window.location.pathname,
   cachedData: {},
   heroSlideTimer: null,
+  scrollObserver: null,
 
   init() {
     this.setupNavigation();
@@ -257,7 +258,67 @@ const PublicApp = {
       `;
     } finally {
       contentEl.style.opacity = '1';
+      this.setupScrollReveal(contentEl);
     }
+  },
+
+  setupScrollReveal(rootEl = document) {
+    if (this.scrollObserver) {
+      this.scrollObserver.disconnect();
+      this.scrollObserver = null;
+    }
+
+    const selector = [
+      '.section-header',
+      '.experience-card',
+      '.menu-card',
+      '.testimonial-card',
+      '.gallery-item',
+      '.facility-card',
+      '.package-card',
+      '.prasmanan-card',
+      '.streetfood-chip',
+      '.story-grid > div',
+      '.contact-info-card',
+      '.contact-form-card',
+      '.inquiry-box',
+      '.map-container',
+      '.about-card',
+      '.venue-highlight-card'
+    ].join(', ');
+
+    const targets = Array.from(rootEl.querySelectorAll(selector)).filter(el => !el.closest('.hero'));
+    if (!targets.length) return;
+
+    const parentCounts = new WeakMap();
+    targets.forEach(el => {
+      el.classList.add('reveal-on-scroll');
+      const parent = el.parentElement;
+      if (parent) {
+        const idx = parentCounts.get(parent) || 0;
+        parentCounts.set(parent, idx + 1);
+        el.style.transitionDelay = `${(idx % 4) * 80}ms`;
+      }
+    });
+
+    if (typeof IntersectionObserver === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      targets.forEach(el => el.classList.add('is-visible'));
+      return;
+    }
+
+    this.scrollObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.08,
+      rootMargin: '0px 0px -36px 0px'
+    });
+
+    targets.forEach(el => this.scrollObserver.observe(el));
   },
 
   // ========================================================
