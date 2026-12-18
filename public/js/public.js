@@ -37,21 +37,112 @@ const PublicApp = {
     return `+62 ${local}`;
   },
 
+  getDefaultWeddingMenu() {
+    return {
+      prasmanan: [
+        {
+          name: 'Paket Widoro 1',
+          subtitle: 'Prasmanan Wedding',
+          price: 32000,
+          featured: false,
+          minum: 'Teh Manis, Air Putih Mineral',
+          snack: 'Sosis Solo / Kacang, Roti Mandarin',
+          menu_utama: 'Nasi Putih, Sop Manten, Bestik, Sambel Goreng Krecek, Ca Sayur, Acar, Kerupuk',
+          penutup: 'Es Buah / Es Cream'
+        },
+        {
+          name: 'Paket Widoro 2',
+          subtitle: 'Prasmanan Wedding',
+          price: 35000,
+          featured: true,
+          minum: 'Teh Manis, Air Putih Mineral',
+          snack: 'Sosis Solo / Kacang, Roti Mandarin',
+          menu_utama: 'Nasi Putih, Sop Manten, Rica Ayam, Sambel Goreng Krecek, Ca Sayur, Acar, Kerupuk',
+          penutup: 'Buah Potong, Es Buah / Es Cream'
+        },
+        {
+          name: 'Paket Widoro 3',
+          subtitle: 'Prasmanan Wedding Lengkap',
+          price: 40000,
+          featured: false,
+          minum: 'Teh Manis, Air Putih Mineral',
+          snack: 'Sosis Solo / Kacang, Roti Mandarin',
+          menu_utama: 'Nasi Putih, Sop Manten, Bestik, Ca Sayur, Gurameh Fillet, Sambel Goreng Krecek, Sambal, Lalapan, Kerupuk',
+          penutup: 'Es Buah / Es Cream'
+        }
+      ],
+      street_food: [
+        { name: 'Soto Kebo', price: 7000 },
+        { name: 'Pempek', price: 7000 },
+        { name: 'Tahu Gejrot', price: 5000 },
+        { name: 'Dimsum', price: 6000 },
+        { name: 'Es Kuwut', price: 6000 },
+        { name: 'Es Cream', price: 4000 },
+        { name: 'Es Cendol', price: 4000 },
+        { name: 'Sushi', price: 6000 },
+        { name: 'Siomay', price: 7000 }
+      ]
+    };
+  },
+
+  formatOperatingHoursHtml(meta) {
+    const wd = meta.operating_hours_weekdays || 'Senin – Sabtu: 09.00 – 17.00 WIB';
+    const we = meta.operating_hours_weekends || '';
+    if (we.trim()) {
+      return `${wd}<br>${we}`;
+    }
+    return wd;
+  },
+
   async syncGlobalContact() {
     try {
       const content = await API.get('/content');
+      this.cachedData.content = content;
       const meta = (content.contact_info && content.contact_info.metadata) || {};
       const waNum = this.formatWaNumber(meta.whatsapp || '6282324245540');
       const waDisplay = meta.whatsapp_display || this.formatWaDisplay(waNum);
-      this.cachedData.contactMeta = { ...meta, waNum, waDisplay };
+      const instagram = meta.instagram || '@angkringan_widoro';
+      const igHandle = instagram.replace(/^@/, '');
+      const tiktok = meta.tiktok || '@angkringanwidoro';
+      const ttHandle = tiktok.replace(/^@/, '');
+      const email = meta.email || 'angkringanwidoro@gmail.com';
+      const address = meta.address || 'Cantelan, Desa Ketandan, Kec. Klaten Utara, Kab. Klaten, Jawa Tengah (Belakang Pabrik Vanili)';
+      this.cachedData.contactMeta = {
+        ...meta,
+        waNum,
+        waDisplay,
+        instagram,
+        instagram_url: `https://instagram.com/${igHandle}`,
+        tiktok,
+        tiktok_url: `https://www.tiktok.com/@${ttHandle}`,
+        email,
+        address
+      };
 
+      const footerAddr = document.getElementById('footer-address-display');
+      const footerHours = document.getElementById('footer-hours-display');
       const footerWaDisp = document.getElementById('footer-whatsapp-display');
       const footerIgDisp = document.getElementById('footer-instagram-display');
+      const footerTtDisp = document.getElementById('footer-tiktok-display');
+      const footerEmailDisp = document.getElementById('footer-email-display');
       const footerWaLink = document.getElementById('footer-whatsapp-link');
       const floatingWaLink = document.getElementById('floating-whatsapp-link');
 
+      if (footerAddr) footerAddr.textContent = address;
+      if (footerHours) footerHours.innerHTML = this.formatOperatingHoursHtml(meta);
       if (footerWaDisp) footerWaDisp.textContent = waDisplay;
-      if (footerIgDisp && meta.instagram) footerIgDisp.textContent = meta.instagram;
+      if (footerIgDisp) {
+        footerIgDisp.textContent = instagram;
+        footerIgDisp.href = `https://instagram.com/${igHandle}`;
+      }
+      if (footerTtDisp) {
+        footerTtDisp.textContent = tiktok;
+        footerTtDisp.href = `https://www.tiktok.com/@${ttHandle}`;
+      }
+      if (footerEmailDisp) {
+        footerEmailDisp.textContent = email;
+        footerEmailDisp.href = `mailto:${email}`;
+      }
       if (footerWaLink) {
         footerWaLink.href = `https://wa.me/${waNum}?text=${encodeURIComponent('Halo Angkringan Widoro, saya ingin bertanya')}`;
       }
@@ -426,7 +517,7 @@ const PublicApp = {
                 </div>
                 <div>
                   <h4 class="contact-item-title font-serif">Alamat Restoran & Venue</h4>
-                  <p class="contact-item-text">Cantelan, Desa Ketandan, Kec. Klaten Utara, Kab. Klaten, Jawa Tengah (Tepat di Belakang Pabrik Vanili)</p>
+                  <p class="contact-item-text">${contactMeta.address || 'Cantelan, Desa Ketandan, Kec. Klaten Utara, Kab. Klaten, Jawa Tengah (Tepat di Belakang Pabrik Vanili)'}</p>
                 </div>
               </div>
 
@@ -436,7 +527,7 @@ const PublicApp = {
                 </div>
                 <div>
                   <h4 class="contact-item-title font-serif">Jam Operasional</h4>
-                  <p class="contact-item-text"><strong>Senin – Sabtu:</strong> 09.00 – 17.00 WIB</p>
+                  <p class="contact-item-text">${this.formatOperatingHoursHtml(contactMeta)}</p>
                 </div>
               </div>
 
@@ -683,17 +774,22 @@ const PublicApp = {
   async renderWeddingVenue(container) {
     document.title = 'Wedding & Event Venue — Angkringan Widoro';
 
-    const [venueRes, packagesRes, facilitiesRes, galleryRes] = await Promise.all([
+    const [venueRes, packagesRes, facilitiesRes, galleryRes, contentRes] = await Promise.all([
       API.get('/venue').catch(() => ({ data: {} })),
       API.get('/packages').catch(() => ({ data: [] })),
       API.get('/facilities').catch(() => ({ data: [] })),
-      API.get('/gallery?category=wedding').catch(() => ({ data: [] }))
+      API.get('/gallery?category=wedding').catch(() => ({ data: [] })),
+      API.get('/content').catch(() => ({}))
     ]);
 
     const venue = venueRes.data || {};
     const packages = packagesRes.data || [];
     const facilities = facilitiesRes.data || [];
     const weddingPhotos = galleryRes.data || [];
+    const defaultWm = this.getDefaultWeddingMenu();
+    const wmMeta = (contentRes.wedding_menu && contentRes.wedding_menu.metadata) || {};
+    const prasmananList = (Array.isArray(wmMeta.prasmanan) && wmMeta.prasmanan.length > 0) ? wmMeta.prasmanan : defaultWm.prasmanan;
+    const streetFoodList = (Array.isArray(wmMeta.street_food) && wmMeta.street_food.length > 0) ? wmMeta.street_food : defaultWm.street_food;
     const waNum = (this.cachedData.contactMeta && this.cachedData.contactMeta.waNum) || '6282324245540';
 
     container.innerHTML = `
@@ -827,74 +923,38 @@ const PublicApp = {
               <p class="section-subtitle">Melayani Wedding, Kumpul Keluarga / Arisan, Reuni, serta Partai Besar maupun Kecil.</p>
             </div>
 
-            <!-- 3 Paket Prasmanan -->
+            <!-- Paket Prasmanan (Dinamis dari CMS) -->
             <div class="packages-grid" style="margin-bottom: var(--spacing-2xl);">
-              <!-- Paket Widoro 1 -->
-              <div class="package-card">
-                <h3 class="package-name font-serif">Paket Widoro 1</h3>
-                <div class="package-pax-badge">Prasmanan Wedding</div>
-                <div class="package-price-wrap">
-                  <div class="package-price-num">Rp 32.000</div>
-                  <span style="font-size: 0.82rem; color: var(--color-charcoal-muted);">per pax (32K)</span>
+              ${prasmananList.map(p => `
+                <div class="package-card ${p.featured ? 'featured' : ''}">
+                  ${p.featured ? '<div class="package-featured-badge">Favorit</div>' : ''}
+                  <h3 class="package-name font-serif">${p.name}</h3>
+                  <div class="package-pax-badge">${p.subtitle || 'Prasmanan Wedding'}</div>
+                  <div class="package-price-wrap">
+                    <div class="package-price-num">${formatRupiah(p.price)}</div>
+                    <span style="font-size: 0.82rem; color: var(--color-charcoal-muted);">per pax</span>
+                  </div>
+                  <div style="font-size: 0.9rem; color: var(--color-charcoal); line-height: 1.65; flex-grow: 1; margin-bottom: var(--spacing-lg);">
+                    ${p.minum ? `<p style="margin-bottom: 8px;"><strong>Minum:</strong> ${p.minum}</p>` : ''}
+                    ${p.snack ? `<p style="margin-bottom: 8px;"><strong>Snack 2 Macam:</strong> ${p.snack}</p>` : ''}
+                    ${p.menu_utama ? `<p style="margin-bottom: 8px;"><strong>Menu Utama:</strong> ${p.menu_utama}</p>` : ''}
+                    ${p.penutup ? `<p style="margin-bottom: 0;"><strong>Penutup:</strong> ${p.penutup}</p>` : ''}
+                  </div>
+                  <a href="#wedding-inquiry-section" class="btn ${p.featured ? 'btn-primary' : 'btn-outline'}" onclick="PublicApp.prefillPackage('${p.name} (${formatRupiah(p.price)}/pax)')">Pilih ${p.name}</a>
                 </div>
-                <div style="font-size: 0.9rem; color: var(--color-charcoal); line-height: 1.65; flex-grow: 1; margin-bottom: var(--spacing-lg);">
-                  <p style="margin-bottom: 8px;"><strong>Minum:</strong> Teh Manis, Air Putih Mineral</p>
-                  <p style="margin-bottom: 8px;"><strong>Snack 2 Macam:</strong> Sosis Solo / Kacang, Roti Mandarin</p>
-                  <p style="margin-bottom: 8px;"><strong>Menu Utama:</strong> Nasi Putih, Sop Manten, Bestik, Sambel Goreng Krecek, Ca Sayur, Acar, Kerupuk</p>
-                  <p style="margin-bottom: 0;"><strong>Penutup:</strong> Es Buah / Es Cream</p>
-                </div>
-                <a href="#wedding-inquiry-section" class="btn btn-outline" onclick="PublicApp.prefillPackage('Paket Prasmanan Widoro 1 (32K/pax)')">Pilih Paket Widoro 1</a>
-              </div>
-
-              <!-- Paket Widoro 2 -->
-              <div class="package-card featured">
-                <div class="package-featured-badge">Favorit</div>
-                <h3 class="package-name font-serif">Paket Widoro 2</h3>
-                <div class="package-pax-badge">Prasmanan Wedding</div>
-                <div class="package-price-wrap">
-                  <div class="package-price-num">Rp 35.000</div>
-                  <span style="font-size: 0.82rem; color: var(--color-charcoal-muted);">per pax (35K)</span>
-                </div>
-                <div style="font-size: 0.9rem; color: var(--color-charcoal); line-height: 1.65; flex-grow: 1; margin-bottom: var(--spacing-lg);">
-                  <p style="margin-bottom: 8px;"><strong>Minum:</strong> Teh Manis, Air Putih Mineral</p>
-                  <p style="margin-bottom: 8px;"><strong>Snack 2 Macam:</strong> Sosis Solo / Kacang, Roti Mandarin</p>
-                  <p style="margin-bottom: 8px;"><strong>Menu Utama:</strong> Nasi Putih, Sop Manten, Rica Ayam, Sambel Goreng Krecek, Ca Sayur, Acar, Kerupuk</p>
-                  <p style="margin-bottom: 0;"><strong>Penutup:</strong> Buah Potong, Es Buah / Es Cream</p>
-                </div>
-                <a href="#wedding-inquiry-section" class="btn btn-primary" onclick="PublicApp.prefillPackage('Paket Prasmanan Widoro 2 (35K/pax)')">Pilih Paket Widoro 2</a>
-              </div>
-
-              <!-- Paket Widoro 3 -->
-              <div class="package-card">
-                <h3 class="package-name font-serif">Paket Widoro 3</h3>
-                <div class="package-pax-badge">Prasmanan Wedding Lengkap</div>
-                <div class="package-price-wrap">
-                  <div class="package-price-num">Rp 40.000</div>
-                  <span style="font-size: 0.82rem; color: var(--color-charcoal-muted);">per pax (40K)</span>
-                </div>
-                <div style="font-size: 0.9rem; color: var(--color-charcoal); line-height: 1.65; flex-grow: 1; margin-bottom: var(--spacing-lg);">
-                  <p style="margin-bottom: 8px;"><strong>Minum:</strong> Teh Manis, Air Putih Mineral</p>
-                  <p style="margin-bottom: 8px;"><strong>Snack 2 Macam:</strong> Sosis Solo / Kacang, Roti Mandarin</p>
-                  <p style="margin-bottom: 8px;"><strong>Menu Utama:</strong> Nasi Putih, Sop Manten, Bestik, Ca Sayur, Gurameh Fillet, Sambel Goreng Krecek, Sambal, Lalapan, Kerupuk</p>
-                  <p style="margin-bottom: 0;"><strong>Penutup:</strong> Es Buah / Es Cream</p>
-                </div>
-                <a href="#wedding-inquiry-section" class="btn btn-outline" onclick="PublicApp.prefillPackage('Paket Prasmanan Widoro 3 (40K/pax)')">Pilih Paket Widoro 3</a>
-              </div>
+              `).join('')}
             </div>
 
-            <!-- Menu Street Food / Gubukan -->
+            <!-- Menu Street Food / Gubukan (Dinamis dari CMS) -->
             <div style="background-color: #fff; border-radius: var(--radius-lg); padding: var(--spacing-2xl); border: 1px solid var(--color-border-subtle); box-shadow: var(--shadow-sm); max-width: 780px; margin: 0 auto;">
               <h4 class="font-serif" style="font-size: 1.45rem; color: var(--color-dark-walnut); text-align: center; margin-bottom: var(--spacing-lg);">Menu Street Food (Gubukan Wedding)</h4>
               <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 28px; font-size: 0.95rem;">
-                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--color-border-subtle);"><span>1. Soto Kebo</span><strong style="color: var(--color-dark-walnut);">Rp 7.000</strong></div>
-                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--color-border-subtle);"><span>2. Pempek</span><strong style="color: var(--color-dark-walnut);">Rp 7.000</strong></div>
-                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--color-border-subtle);"><span>3. Tahu Gejrot</span><strong style="color: var(--color-dark-walnut);">Rp 5.000</strong></div>
-                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--color-border-subtle);"><span>4. Dimsum</span><strong style="color: var(--color-dark-walnut);">Rp 6.000</strong></div>
-                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--color-border-subtle);"><span>5. Es Kuwut</span><strong style="color: var(--color-dark-walnut);">Rp 6.000</strong></div>
-                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--color-border-subtle);"><span>6. Es Cream</span><strong style="color: var(--color-dark-walnut);">Rp 4.000</strong></div>
-                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--color-border-subtle);"><span>7. Es Cendol</span><strong style="color: var(--color-dark-walnut);">Rp 4.000</strong></div>
-                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--color-border-subtle);"><span>8. Sushi</span><strong style="color: var(--color-dark-walnut);">Rp 6.000</strong></div>
-                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--color-border-subtle);"><span>9. Siomay</span><strong style="color: var(--color-dark-walnut);">Rp 7.000</strong></div>
+                ${streetFoodList.map((sf, idx) => `
+                  <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--color-border-subtle);">
+                    <span>${idx + 1}. ${sf.name}</span>
+                    <strong style="color: var(--color-dark-walnut);">${formatRupiah(sf.price)}</strong>
+                  </div>
+                `).join('')}
               </div>
             </div>
           </div>
@@ -1119,7 +1179,7 @@ const PublicApp = {
                 <div>
                   <h4 class="contact-item-title font-serif">Alamat Lengkap</h4>
                   <p class="contact-item-text">
-                    Cantelan, Desa Ketandan, Kec. Klaten Utara, Kab. Klaten, Jawa Tengah (Belakang Pabrik Vanili) — Kode Pos 57423
+                    ${contactMeta.address || 'Cantelan, Desa Ketandan, Kec. Klaten Utara, Kab. Klaten, Jawa Tengah (Belakang Pabrik Vanili) — Kode Pos 57423'}
                   </p>
                 </div>
               </div>
@@ -1131,7 +1191,7 @@ const PublicApp = {
                 <div>
                   <h4 class="contact-item-title font-serif">Waktu Operasional</h4>
                   <p class="contact-item-text">
-                    <strong>Senin – Sabtu:</strong> 09.00 – 17.00 WIB
+                    ${this.formatOperatingHoursHtml(contactMeta)}
                   </p>
                 </div>
               </div>
@@ -1143,9 +1203,9 @@ const PublicApp = {
                 <div>
                   <h4 class="contact-item-title font-serif">Media Sosial & Email</h4>
                   <p class="contact-item-text">
-                    Instagram: <a href="https://instagram.com/angkringan_widoro" target="_blank" style="font-weight: 700;">@angkringan_widoro</a><br>
-                    TikTok: <a href="https://www.tiktok.com/@angkringanwidoro" target="_blank" style="font-weight: 700;">@angkringanwidoro</a><br>
-                    Email: <a href="mailto:angkringanwidoro@gmail.com" style="font-weight: 700;">angkringanwidoro@gmail.com</a>
+                    Instagram: <a href="${contactMeta.instagram_url || 'https://instagram.com/angkringan_widoro'}" target="_blank" style="font-weight: 700;">${contactMeta.instagram || '@angkringan_widoro'}</a><br>
+                    TikTok: <a href="${contactMeta.tiktok_url || 'https://www.tiktok.com/@angkringanwidoro'}" target="_blank" style="font-weight: 700;">${contactMeta.tiktok || '@angkringanwidoro'}</a><br>
+                    Email: <a href="mailto:${contactMeta.email || 'angkringanwidoro@gmail.com'}" style="font-weight: 700;">${contactMeta.email || 'angkringanwidoro@gmail.com'}</a>
                   </p>
                 </div>
               </div>

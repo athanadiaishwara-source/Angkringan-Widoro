@@ -565,9 +565,11 @@ const AdminApp = {
         </div>
 
         <div class="form-group">
-          <label class="form-label">URL Foto Menu</label>
-          <input type="url" name="image_url" class="form-control" placeholder="https://images.unsplash.com/...">
-          <div class="form-note">Gunakan link gambar langsung atau biarkan kosong untuk foto standar.</div>
+          <label class="form-label">Foto Menu (Upload Langsung atau URL)</label>
+          <input type="file" id="add-menu-file" accept="image/*" class="form-control" style="margin-bottom: 8px; padding: 8px;">
+          <input type="text" id="add-menu-url" name="image_url" class="form-control" placeholder="Atau tempel URL foto (/images/... atau https://...)">
+          <img id="add-menu-preview" src="" alt="Pratinjau" style="display: none; margin-top: 10px; max-height: 140px; border-radius: 8px; object-fit: cover; border: 1px solid #E5E7EB;">
+          <div class="form-note">Pilih foto langsung dari HP/Laptop (otomatis dikompres) atau isi link URL gambar.</div>
         </div>
 
         <div class="form-group">
@@ -589,6 +591,8 @@ const AdminApp = {
         <button type="submit" class="btn btn-primary" style="width: 100%;">Simpan Menu</button>
       </form>
     `);
+
+    this.bindImageUploader('add-menu-file', 'add-menu-url', 'add-menu-preview');
 
     document.getElementById('add-menu-form').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -649,8 +653,10 @@ const AdminApp = {
         </div>
 
         <div class="form-group">
-          <label class="form-label">URL Foto Menu</label>
-          <input type="url" name="image_url" class="form-control" value="${item.image_url || ''}">
+          <label class="form-label">Foto Menu (Upload Langsung atau URL)</label>
+          <input type="file" id="edit-menu-file" accept="image/*" class="form-control" style="margin-bottom: 8px; padding: 8px;">
+          <input type="text" id="edit-menu-url" name="image_url" class="form-control" value="${item.image_url || ''}">
+          <img id="edit-menu-preview" src="${item.image_url || ''}" alt="Pratinjau" style="${item.image_url ? 'display: block;' : 'display: none;'} margin-top: 10px; max-height: 140px; border-radius: 8px; object-fit: cover; border: 1px solid #E5E7EB;">
         </div>
 
         <div class="form-group">
@@ -672,6 +678,8 @@ const AdminApp = {
         <button type="submit" class="btn btn-primary" style="width: 100%;">Perbarui Menu</button>
       </form>
     `);
+
+    this.bindImageUploader('edit-menu-file', 'edit-menu-url', 'edit-menu-preview');
 
     document.getElementById('edit-menu-form').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -795,8 +803,11 @@ const AdminApp = {
         </div>
 
         <div class="form-group">
-          <label class="form-label">URL Foto <span class="req">*</span></label>
-          <input type="url" name="image_url" class="form-control" placeholder="https://images.unsplash.com/..." required>
+          <label class="form-label">Foto Galeri (Upload Langsung atau URL) <span class="req">*</span></label>
+          <input type="file" id="add-gallery-file" accept="image/*" class="form-control" style="margin-bottom: 8px; padding: 8px;">
+          <input type="text" id="add-gallery-url" name="image_url" class="form-control" placeholder="Atau tempel URL foto (/images/... atau https://...)" required>
+          <img id="add-gallery-preview" src="" alt="Pratinjau" style="display: none; margin-top: 10px; max-height: 150px; border-radius: 8px; object-fit: cover; border: 1px solid #E5E7EB;">
+          <div class="form-note">Pilih foto dari HP/Laptop (otomatis dikompres agar ringan) atau masukkan URL foto.</div>
         </div>
 
         <div class="form-group">
@@ -807,6 +818,8 @@ const AdminApp = {
         <button type="submit" class="btn btn-secondary" style="width: 100%;">Unggah & Simpan</button>
       </form>
     `);
+
+    this.bindImageUploader('add-gallery-file', 'add-gallery-url', 'add-gallery-preview');
 
     document.getElementById('add-gallery-form').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -849,15 +862,29 @@ const AdminApp = {
     document.title = 'Manajemen Wedding Venue — Angkringan Widoro';
     document.getElementById('admin-page-title').innerText = 'Kelola Venue & Paket Pernikahan';
 
-    const [venueRes, packagesRes, facilitiesRes] = await Promise.all([
+    const [venueRes, packagesRes, facilitiesRes, contentRes] = await Promise.all([
       API.get('/venue').catch(() => ({ data: {} })),
       API.get('/packages').catch(() => ({ data: [] })),
-      API.get('/facilities').catch(() => ({ data: [] }))
+      API.get('/facilities').catch(() => ({ data: [] })),
+      API.get('/content').catch(() => ({}))
     ]);
 
     const venue = venueRes.data || {};
     const packages = packagesRes.data || [];
     const facilities = facilitiesRes.data || [];
+    const wmMeta = (contentRes.wedding_menu && contentRes.wedding_menu.metadata) || {};
+    const defaultPrasmanan = [
+      { name: 'Paket Widoro 1', subtitle: 'Prasmanan Wedding', price: 32000, featured: false, minum: 'Teh Manis, Air Putih Mineral', snack: 'Sosis Solo / Kacang, Roti Mandarin', menu_utama: 'Nasi Putih, Sop Manten, Bestik, Sambel Goreng Krecek, Ca Sayur, Acar, Kerupuk', penutup: 'Es Buah / Es Cream' },
+      { name: 'Paket Widoro 2', subtitle: 'Prasmanan Wedding', price: 35000, featured: true, minum: 'Teh Manis, Air Putih Mineral', snack: 'Sosis Solo / Kacang, Roti Mandarin', menu_utama: 'Nasi Putih, Sop Manten, Rica Ayam, Sambel Goreng Krecek, Ca Sayur, Acar, Kerupuk', penutup: 'Buah Potong, Es Buah / Es Cream' },
+      { name: 'Paket Widoro 3', subtitle: 'Prasmanan Wedding Lengkap', price: 40000, featured: false, minum: 'Teh Manis, Air Putih Mineral', snack: 'Sosis Solo / Kacang, Roti Mandarin', menu_utama: 'Nasi Putih, Sop Manten, Bestik, Ca Sayur, Gurameh Fillet, Sambel Goreng Krecek, Sambal, Lalapan, Kerupuk', penutup: 'Es Buah / Es Cream' }
+    ];
+    const defaultStreetFood = [
+      { name: 'Soto Kebo', price: 7000 }, { name: 'Pempek', price: 7000 }, { name: 'Tahu Gejrot', price: 5000 },
+      { name: 'Dimsum', price: 6000 }, { name: 'Es Kuwut', price: 6000 }, { name: 'Es Cream', price: 4000 },
+      { name: 'Es Cendol', price: 4000 }, { name: 'Sushi', price: 6000 }, { name: 'Siomay', price: 7000 }
+    ];
+    const prasmananList = (Array.isArray(wmMeta.prasmanan) && wmMeta.prasmanan.length > 0) ? wmMeta.prasmanan : defaultPrasmanan;
+    const streetFoodList = (Array.isArray(wmMeta.street_food) && wmMeta.street_food.length > 0) ? wmMeta.street_food : defaultStreetFood;
 
     container.innerHTML = `
       <!-- 1. VENUE PROFILE EDITOR -->
@@ -954,7 +981,102 @@ const AdminApp = {
           </table>
         </div>
       </div>
+
+      <!-- 3. MENU WEDDING (PRASMANAN & STREET FOOD) CMS -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3 class="admin-card-title">Menu Wedding: Paket Prasmanan & Street Food</h3>
+        </div>
+        <div style="padding: var(--spacing-xl);">
+          <form id="edit-wedding-menu-form">
+            <h4 style="margin-bottom: 12px; color: var(--color-dark-walnut);">Paket Prasmanan (per pax)</h4>
+            ${prasmananList.map((p, idx) => `
+              <div style="background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 8px; padding: 14px; margin-bottom: 14px;">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Nama Paket ${idx + 1}</label>
+                    <input type="text" name="p_name_${idx}" class="form-control" value="${p.name}" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Harga per Pax (Rp)</label>
+                    <input type="number" name="p_price_${idx}" class="form-control" value="${p.price}" required>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Minum</label>
+                    <input type="text" name="p_minum_${idx}" class="form-control" value="${p.minum || ''}">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Snack</label>
+                    <input type="text" name="p_snack_${idx}" class="form-control" value="${p.snack || ''}">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Menu Utama</label>
+                    <input type="text" name="p_utama_${idx}" class="form-control" value="${p.menu_utama || ''}">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Penutup</label>
+                    <input type="text" name="p_penutup_${idx}" class="form-control" value="${p.penutup || ''}">
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+
+            <h4 style="margin: 20px 0 10px; color: var(--color-dark-walnut);">Menu Street Food (Format per baris: Nama | Harga)</h4>
+            <div class="form-group">
+              <textarea name="street_food_lines" class="form-control" rows="8">${streetFoodList.map(sf => `${sf.name} | ${sf.price}`).join('\n')}</textarea>
+              <div class="form-note">Contoh: <code>Soto Kebo | 7000</code> (satu menu per baris).</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Simpan Menu Wedding</button>
+          </form>
+        </div>
+      </div>
     `;
+
+    // Handle wedding menu CMS submit
+    const wmForm = container.querySelector('#edit-wedding-menu-form');
+    if (wmForm) {
+      wmForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const f = new FormData(wmForm);
+        const updatedPrasmanan = prasmananList.map((p, idx) => ({
+          ...p,
+          name: f.get(`p_name_${idx}`) || p.name,
+          price: parseInt(f.get(`p_price_${idx}`), 10) || p.price,
+          minum: f.get(`p_minum_${idx}`) || '',
+          snack: f.get(`p_snack_${idx}`) || '',
+          menu_utama: f.get(`p_utama_${idx}`) || '',
+          penutup: f.get(`p_penutup_${idx}`) || ''
+        }));
+        const sfLines = String(f.get('street_food_lines') || '').split('\n').map(l => l.trim()).filter(Boolean);
+        const updatedStreetFood = sfLines.map(line => {
+          const [namePart, pricePart] = line.split('|');
+          return {
+            name: (namePart || '').trim(),
+            price: parseInt(String(pricePart || '0').replace(/\D/g, ''), 10) || 0
+          };
+        }).filter(item => item.name);
+
+        try {
+          await API.put('/content/wedding_menu', {
+            title: 'Menu Wedding Angkringan Widoro',
+            subtitle: 'Paket Prasmanan & Menu Street Food',
+            content: '',
+            metadata_json: JSON.stringify({
+              prasmanan: updatedPrasmanan,
+              street_food: updatedStreetFood
+            })
+          });
+          API.showToast('Menu Wedding (Prasmanan & Street Food) berhasil disimpan!', 'success');
+        } catch (err) {
+          API.showToast(err.message, 'error');
+        }
+      });
+    }
 
     // Handle venue info submit
     const form = container.querySelector('#edit-venue-info-form');
@@ -1538,8 +1660,18 @@ const AdminApp = {
                 <input type="text" name="whatsapp" class="form-control" value="${contactMeta.whatsapp || ''}">
               </div>
               <div class="form-group">
+                <label class="form-label">Email Restoran</label>
+                <input type="email" name="email" class="form-control" value="${contactMeta.email || 'angkringanwidoro@gmail.com'}">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
                 <label class="form-label">Akun Instagram</label>
-                <input type="text" name="instagram" class="form-control" value="${contactMeta.instagram || ''}">
+                <input type="text" name="instagram" class="form-control" value="${contactMeta.instagram || '@angkringan_widoro'}">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Akun TikTok</label>
+                <input type="text" name="tiktok" class="form-control" value="${contactMeta.tiktok || '@angkringanwidoro'}">
               </div>
             </div>
             <div class="form-row">
@@ -1610,7 +1742,9 @@ const AdminApp = {
         address: f.get('address'),
         whatsapp: rawWa || f.get('whatsapp'),
         whatsapp_display: waDisplay,
-        instagram: f.get('instagram'),
+        email: f.get('email') || 'angkringanwidoro@gmail.com',
+        instagram: f.get('instagram') || '@angkringan_widoro',
+        tiktok: f.get('tiktok') || '@angkringanwidoro',
         operating_hours_weekdays: f.get('hours_weekdays'),
         operating_hours_weekends: f.get('hours_weekends')
       };
@@ -1734,6 +1868,65 @@ const AdminApp = {
       } catch (err) {
         API.showToast(err.message, 'error');
       }
+    });
+  },
+
+  // ========================================================
+  // CLIENT-SIDE IMAGE UPLOAD & COMPRESSION HELPER
+  // ========================================================
+  bindImageUploader(fileInputId, urlInputId, previewImgId) {
+    const fileInput = document.getElementById(fileInputId);
+    const urlInput = document.getElementById(urlInputId);
+    const previewImg = document.getElementById(previewImgId);
+    if (!fileInput || !urlInput) return;
+
+    urlInput.addEventListener('input', () => {
+      if (previewImg) {
+        if (urlInput.value.trim()) {
+          previewImg.src = urlInput.value.trim();
+          previewImg.style.display = 'block';
+        } else {
+          previewImg.style.display = 'none';
+        }
+      }
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        API.showToast('Harap pilih file gambar (JPG/PNG/WebP).', 'error');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxWidth = 900;
+          let width = img.width;
+          let height = img.height;
+          if (width > maxWidth) {
+            height = Math.round((height * maxWidth) / width);
+            width = maxWidth;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+
+          urlInput.value = dataUrl;
+          if (previewImg) {
+            previewImg.src = dataUrl;
+            previewImg.style.display = 'block';
+          }
+          API.showToast('Foto siap disimpan! Klik tombol Simpan.', 'success');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
     });
   },
 
