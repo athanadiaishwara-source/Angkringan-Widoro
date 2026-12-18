@@ -95,6 +95,29 @@ const PublicApp = {
     return wd;
   },
 
+  getOpenStatusBadgeHtml() {
+    try {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Jakarta',
+        weekday: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).formatToParts(now);
+      const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
+      const isSunday = map.weekday === 'Sun';
+      const hour = parseInt(map.hour, 10);
+      const isOpen = !isSunday && hour >= 9 && hour < 17;
+      if (isOpen) {
+        return `<div class="open-status-badge is-open"><span class="status-dot"></span> Sedang Buka &bull; Hingga 17.00 WIB</div>`;
+      }
+      return `<div class="open-status-badge is-closed"><span class="status-dot"></span> Sedang Tutup &bull; Buka Senin–Sabtu 09.00 WIB</div>`;
+    } catch (_) {
+      return '';
+    }
+  },
+
   async syncGlobalContact() {
     try {
       const content = await API.get('/content');
@@ -654,6 +677,7 @@ const PublicApp = {
                 <div>
                   <h4 class="contact-item-title font-serif">Jam Operasional</h4>
                   <p class="contact-item-text">${this.formatOperatingHoursHtml(contactMeta)}</p>
+                  ${this.getOpenStatusBadgeHtml()}
                 </div>
               </div>
 
@@ -1368,6 +1392,7 @@ const PublicApp = {
                   <p class="contact-item-text">
                     ${this.formatOperatingHoursHtml(contactMeta)}
                   </p>
+                  ${this.getOpenStatusBadgeHtml()}
                 </div>
               </div>
 

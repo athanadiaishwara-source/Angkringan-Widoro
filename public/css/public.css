@@ -1543,3 +1543,46 @@ textarea.form-control {
   background-color: var(--color-natural-wood);
   transform: translateY(-2px);
 }
+
+/* ========================================================
+   REAL-TIME OPEN / CLOSED STATUS BADGE (WIB)
+   ======================================================== */
+.open-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.open-status-badge .status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.open-status-badge.is-open {
+  background-color: rgba(46, 125, 50, 0.12);
+  color: #1B5E20;
+  border: 1px solid rgba(46, 125, 50, 0.28);
+}
+
+.open-status-badge.is-open .status-dot {
+  background-color: #2E7D32;
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.22);
+}
+
+.open-status-badge.is-closed {
+  background-color: rgba(183, 28, 28, 0.09);
+  color: #991B1B;
+  border: 1px solid rgba(183, 28, 28, 0.22);
+}
+
+.open-status-badge.is-closed .status-dot {
+  background-color: #C62828;
+}
