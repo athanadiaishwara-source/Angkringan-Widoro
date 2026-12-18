@@ -63,7 +63,7 @@ function runSeed() {
       section_key: 'about',
       title: 'Kisah Angkringan Widoro: Dari Tradisi Menjadi Ruang Hangat Penuh Kenangan',
       subtitle: 'Harmoni Kelezatan Resep Nusantara dan Kesejukan Alam Terbuka di Cantelan, Klaten',
-      content: 'Angkringan Widoro merupakan salah satu usaha mikro, kecil, dan menengah (UMKM) kuliner kebanggaan yang berlokasi di Cantelan, Desa Ketandan, Kecamatan Klaten Utara, Kabupaten Klaten, Jawa Tengah, tepatnya di belakang Pabrik Vanili.\n\nDengan mengusung tagline "Nguliner Neng Kebon", kami menghadirkan konsep kuliner bernuansa alam yang asri, sejuk, dan santai. Berbeda dengan angkringan pada umumnya yang sempit di pinggir jalan, Angkringan Widoro memiliki area kebon yang sangat luas, bangunan Joglo Jawa terbuka dari kayu jati kokoh, serta pepohonan hijau rindang yang memberikan ketenangan dan kenyamanan optimal bagi setiap pengunjung.\n\nKami melestarikan warisan rasa tradisional mulai dari nasi bungkus daun, aneka sate rempah, hidangan nusantara, hingga menu legendaris Soto Kerbau yang kaya rempah dan telah menjadi sorotan kuliner. Lebih dari sekadar tempat makan, Angkringan Widoro kini hadir sebagai destinasi perayaan momen terindah, mulai dari reuni, gathering komunitas, hingga resepsi pernikahan (wedding venue) bergaya Javanese Heritage yang anggun dan berkesan seumur hidup.',
+      content: 'Angkringan Widoro merupakan salah satu usaha mikro, kecil, dan menengah (UMKM) kuliner kebanggaan yang berlokasi di Cantelan, Desa Ketandan, Kecamatan Klaten Utara, Kabupaten Klaten, Jawa Tengah, tepatnya di belakang Pabrik Vanili.\n\nDengan mengusung tagline "Nguliner Nyang Kebon", kami menghadirkan konsep kuliner bernuansa alam yang asri, sejuk, dan santai. Berbeda dengan angkringan pada umumnya yang sempit di pinggir jalan, Angkringan Widoro memiliki area kebon yang sangat luas, bangunan Joglo Jawa terbuka dari kayu jati kokoh, serta pepohonan hijau rindang yang memberikan ketenangan dan kenyamanan optimal bagi setiap pengunjung.\n\nKami melestarikan warisan rasa tradisional mulai dari nasi bungkus daun, aneka sate rempah, hidangan nusantara, hingga menu legendaris Soto Kerbau yang kaya rempah dan telah menjadi sorotan kuliner. Lebih dari sekadar tempat makan, Angkringan Widoro kini hadir sebagai destinasi perayaan momen terindah, mulai dari reuni, gathering komunitas, hingga resepsi pernikahan (wedding venue) bergaya Javanese Heritage yang anggun dan berkesan seumur hidup.',
       metadata_json: JSON.stringify({
         established_year: '2021',
         location_short: 'Cantelan, Ketandan, Klaten Utara',
@@ -683,7 +683,7 @@ function runSeed() {
         title: 'Cumi Asam Manis Spesial Angkringan Widoro',
         category: 'food',
         image_url: '/images/menu-cumi-asam-manis.jpg',
-        description: 'Sajian Cumi Asam Manis gurih menggugah selera yang dinikmati santai dengan konsep Nguliner Neng Kebon.',
+        description: 'Sajian Cumi Asam Manis gurih menggugah selera yang dinikmati santai dengan konsep Nguliner Nyang Kebon.',
         is_featured: 1,
         is_published: 1,
         display_order: 9

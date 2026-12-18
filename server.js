@@ -755,7 +755,7 @@ initDatabase();
 server.listen(PORT, () => {
   console.log(`
   ==============================================================
-  🏛️  ANGKRINGAN WIDORO ("Nguliner Neng Kebon") — FULL-STACK APP
+  🏛️  ANGKRINGAN WIDORO ("Nguliner Nyang Kebon") — FULL-STACK APP
   ==============================================================
   🚀 Server Aktif di: http://localhost:${PORT}
   
