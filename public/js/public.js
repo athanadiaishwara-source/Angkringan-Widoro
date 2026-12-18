@@ -761,27 +761,27 @@ const PublicApp = {
             <img src="/images/wedding-couple-joglo.jpg" alt="Bangunan Joglo Angkringan Widoro" style="width: 100%; height: 380px; object-fit: cover; object-position: center 20%;">
           </div>
 
-          <div style="font-size: 1.05rem; line-height: 1.8; color: var(--color-charcoal); margin-bottom: var(--spacing-3xl);">
-            ${(about.content || '').split('\n\n').map(p => `<p style="margin-bottom: 20px;">${p}</p>`).join('')}
+          <div style="font-size: 1.05rem; line-height: 1.8; color: var(--color-charcoal); margin-bottom: var(--spacing-3xl); text-align: justify;">
+            ${(about.content || '').split('\n\n').map(p => `<p style="margin-bottom: 20px; text-align: justify;">${p}</p>`).join('')}
           </div>
 
           <!-- Nilai-Nilai & Konsep -->
           <div style="background-color: #fff; border-radius: var(--radius-lg); padding: var(--spacing-2xl); border: 1px solid var(--color-border-subtle); box-shadow: var(--shadow-sm); margin-bottom: var(--spacing-3xl);">
             <h3 class="font-serif" style="font-size: 1.5rem; margin-bottom: 16px; color: var(--color-dark-walnut);">Konsep "Nguliner Nyang Kebon"</h3>
-            <p style="color: var(--color-charcoal-muted); margin-bottom: 20px;">
+            <p style="color: var(--color-charcoal-muted); margin-bottom: 20px; text-align: justify;">
               Konsep ini lahir dari kerinduan akan suasana makan yang hangat, santai, dan tidak terburu-buru. Berbeda dari angkringan konvensional yang kerap berhimpitan di tepi jalan, Angkringan Widoro menghadirkan:
             </p>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
-              <div style="padding: 16px; background-color: var(--color-cream-light); border-radius: var(--radius-md);">
-                <strong style="color: var(--color-dark-walnut); display: block; margin-bottom: 6px;">Arsitektur Joglo Jati</strong>
+              <div style="padding: 16px; background-color: var(--color-cream-light); border-radius: var(--radius-md); text-align: justify;">
+                <strong style="color: var(--color-dark-walnut); display: block; margin-bottom: 6px; text-align: left;">Arsitektur Joglo Jati</strong>
                 <span style="font-size: 0.9rem; color: var(--color-charcoal-muted);">Bangunan kayu jati asli dengan sistem ventilasi terbuka khas Jawa yang teduh dan menenangkan.</span>
               </div>
-              <div style="padding: 16px; background-color: var(--color-cream-light); border-radius: var(--radius-md);">
-                <strong style="color: var(--color-dark-walnut); display: block; margin-bottom: 6px;">Kebon Asri Rindang</strong>
+              <div style="padding: 16px; background-color: var(--color-cream-light); border-radius: var(--radius-md); text-align: justify;">
+                <strong style="color: var(--color-dark-walnut); display: block; margin-bottom: 6px; text-align: left;">Kebon Asri Rindang</strong>
                 <span style="font-size: 0.9rem; color: var(--color-charcoal-muted);">Area pepohonan hijau luas yang menyegarkan pikiran, cocok untuk berkumpul bersama keluarga besar.</span>
               </div>
-              <div style="padding: 16px; background-color: var(--color-cream-light); border-radius: var(--radius-md);">
-                <strong style="color: var(--color-dark-walnut); display: block; margin-bottom: 6px;">Kuliner Beragam</strong>
+              <div style="padding: 16px; background-color: var(--color-cream-light); border-radius: var(--radius-md); text-align: justify;">
+                <strong style="color: var(--color-dark-walnut); display: block; margin-bottom: 6px; text-align: left;">Kuliner Beragam</strong>
                 <span style="font-size: 0.9rem; color: var(--color-charcoal-muted);">Kombinasi sajian khas angkringan, menu Soto Kerbau legendaris, masakan Nusantara hingga cita rasa modern.</span>
               </div>
             </div>
@@ -790,10 +790,10 @@ const PublicApp = {
           <!-- Visi & Misi -->
           <div style="background-color: var(--color-dark-walnut); color: var(--color-ivory); border-radius: var(--radius-lg); padding: var(--spacing-2xl); margin-bottom: var(--spacing-3xl);">
             <h3 class="font-serif" style="color: var(--color-warm-cream); font-size: 1.4rem; margin-bottom: 12px;">Visi & Komitmen Kami</h3>
-            <p style="color: rgba(247,243,234,0.9); margin-bottom: 16px; font-style: italic;">
+            <p style="color: rgba(247,243,234,0.9); margin-bottom: 16px; font-style: italic; text-align: justify;">
               "${aboutMeta.vision || 'Menjadi destinasi kuliner dan ruang perayaan warisan budaya Jawa nomor satu di Klaten yang memadukan keasrian alam dan keramahtamahan sejati.'}"
             </p>
-            <ul style="padding-left: 20px; color: rgba(247,243,234,0.85); font-size: 0.95rem; line-height: 1.6;">
+            <ul style="padding-left: 20px; color: rgba(247,243,234,0.85); font-size: 0.95rem; line-height: 1.6; text-align: justify;">
               ${(aboutMeta.mission || []).map(m => `<li>${m}</li>`).join('')}
             </ul>
           </div>
