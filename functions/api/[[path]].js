@@ -3,14 +3,15 @@
 // Runs on Cloudflare Workers Runtime & Connects to Cloudflare D1
 // ========================================================
 
-function jsonResponse(data, status = 200) {
+function jsonResponse(data, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Access-Control-Allow-Origin': '*',
       'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-      'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS'
+      'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+      ...extraHeaders
     }
   });
 }
@@ -59,6 +60,77 @@ async function hashNewPassword(password, saltStr) {
   return Array.from(new Uint8Array(bits))
     .map(b => b.toString(16).padStart(2, '0'))
     .join('');
+}
+
+// ========================================================
+// PROTEKSI BRUTE FORCE: rate limit percobaan login admin
+// Batas: 5 kali gagal per email+IP dan 10 kali gagal per IP
+// dalam jendela 15 menit. Setelah itu login ditolak (429).
+// ========================================================
+const LOGIN_WINDOW_MINUTES = 15;
+const LOGIN_MAX_PER_EMAIL_IP = 5;
+const LOGIN_MAX_PER_IP = 10;
+
+function getClientIp(request) {
+  return (
+    request.headers.get('CF-Connecting-IP') ||
+    (request.headers.get('X-Forwarded-For') || '').split(',')[0].trim() ||
+    'unknown'
+  );
+}
+
+async function ensureLoginAttemptsTable(db) {
+  try {
+    await db.prepare(`CREATE TABLE IF NOT EXISTS login_attempts (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      email TEXT NOT NULL,
+      ip TEXT,
+      attempted_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )`).run();
+  } catch (e) {
+    /* tabel sudah ada */
+  }
+}
+
+async function getLoginLock(db, email, ip) {
+  try {
+    await ensureLoginAttemptsTable(db);
+    await db.prepare(`DELETE FROM login_attempts WHERE attempted_at < datetime('now','-1 day')`).run();
+
+    const pair = await db.prepare(
+      `SELECT COUNT(*) AS n FROM login_attempts
+       WHERE email = ? AND ip = ? AND attempted_at > datetime('now','-${LOGIN_WINDOW_MINUTES} minutes')`
+    ).bind(email, ip).first();
+    const byIp = await db.prepare(
+      `SELECT COUNT(*) AS n FROM login_attempts
+       WHERE ip = ? AND attempted_at > datetime('now','-${LOGIN_WINDOW_MINUTES} minutes')`
+    ).bind(ip).first();
+
+    const locked =
+      Number(pair?.n || 0) >= LOGIN_MAX_PER_EMAIL_IP ||
+      Number(byIp?.n || 0) >= LOGIN_MAX_PER_IP;
+
+    return { locked, retryAfterMinutes: LOGIN_WINDOW_MINUTES, retryAfterSeconds: LOGIN_WINDOW_MINUTES * 60 };
+  } catch (e) {
+    // Bila pengecekan gagal, jangan pernah mengunci pengguna yang sah.
+    return { locked: false, retryAfterMinutes: 0, retryAfterSeconds: 0 };
+  }
+}
+
+async function recordFailedLogin(db, email, ip) {
+  try {
+    await db.prepare('INSERT INTO login_attempts (email, ip) VALUES (?, ?)').bind(email, ip).run();
+  } catch (e) {
+    /* pencatatan gagal: abaikan agar login tetap berjalan */
+  }
+}
+
+async function clearLoginAttempts(db, email, ip) {
+  try {
+    await db.prepare('DELETE FROM login_attempts WHERE email = ? OR ip = ?').bind(email, ip).run();
+  } catch (e) {
+    /* abaikan */
+  }
 }
 
 // Authentication helper
@@ -110,21 +182,38 @@ export async function onRequest(context) {
     // 1. AUTH LOGIN
     if (endpoint === '/auth/login' && method === 'POST') {
       const body = await request.json().catch(() => ({}));
-      const { email, password } = body;
+      const email = String(body.email || '').trim().toLowerCase();
+      const password = body.password;
+      const ip = getClientIp(request);
 
       if (!email || !password) {
         return jsonResponse({ error: 'Email dan kata sandi wajib diisi.' }, 400);
       }
 
-      const user = await db.prepare('SELECT * FROM admin_users WHERE email = ?').bind(email).first();
+      // Proteksi brute force: tolak bila percobaan gagal melebihi batas.
+      const lock = await getLoginLock(db, email, ip);
+      if (lock.locked) {
+        return jsonResponse(
+          { error: `Terlalu banyak percobaan login gagal. Coba lagi dalam ${lock.retryAfterMinutes} menit.` },
+          429,
+          { 'Retry-After': String(lock.retryAfterSeconds) }
+        );
+      }
+
+      const user = await db.prepare('SELECT * FROM admin_users WHERE lower(email) = ?').bind(email).first();
       if (!user) {
+        await recordFailedLogin(db, email, ip);
         return jsonResponse({ error: 'Email atau kata sandi tidak cocok.' }, 401);
       }
 
       const isValid = await verifyPassword(password, user.salt, user.password_hash);
       if (!isValid) {
+        await recordFailedLogin(db, email, ip);
         return jsonResponse({ error: 'Email atau kata sandi tidak cocok.' }, 401);
       }
+
+      // Login sukses: bersihkan riwayat percobaan gagal.
+      await clearLoginAttempts(db, email, ip);
 
       const token = crypto.randomUUID();
       const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();

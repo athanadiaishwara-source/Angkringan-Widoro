@@ -22,12 +22,55 @@ function initDatabase() {
     require('./data/seed.js');
   }
   db = new DatabaseSync(DB_PATH);
+  // Pastikan tabel proteksi brute force tersedia (DB lama belum memilikinya).
+  db.exec(`CREATE TABLE IF NOT EXISTS login_attempts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    email TEXT NOT NULL,
+    ip TEXT,
+    attempted_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+  )`);
   console.log('✅ SQLite Database tersambung di:', DB_PATH);
 }
 
 // Password hashing utility
 function hashPassword(password, salt) {
   return crypto.pbkdf2Sync(password, salt, 10000, 64, 'sha512').toString('hex');
+}
+
+// ========================================================
+// PROTEKSI BRUTE FORCE pada login admin (paritas dengan API Cloudflare)
+// ========================================================
+const LOGIN_WINDOW_MINUTES = 15;
+const LOGIN_MAX_PER_EMAIL_IP = 5;
+const LOGIN_MAX_PER_IP = 10;
+
+function isLoginLocked(email, ip) {
+  try {
+    db.prepare(`DELETE FROM login_attempts WHERE attempted_at < datetime('now','-1 day')`).run();
+    const pair = db.prepare(
+      `SELECT COUNT(*) AS n FROM login_attempts
+       WHERE email = ? AND ip = ? AND attempted_at > datetime('now','-${LOGIN_WINDOW_MINUTES} minutes')`
+    ).get(email, ip);
+    const byIp = db.prepare(
+      `SELECT COUNT(*) AS n FROM login_attempts
+       WHERE ip = ? AND attempted_at > datetime('now','-${LOGIN_WINDOW_MINUTES} minutes')`
+    ).get(ip);
+    return (pair?.n || 0) >= LOGIN_MAX_PER_EMAIL_IP || (byIp?.n || 0) >= LOGIN_MAX_PER_IP;
+  } catch (e) {
+    return false; // jangan kunci pengguna sah bila pengecekan gagal
+  }
+}
+
+function recordLoginFailure(email, ip) {
+  try {
+    db.prepare('INSERT INTO login_attempts (email, ip) VALUES (?, ?)').run(email, ip);
+  } catch (e) { /* abaikan */ }
+}
+
+function clearLoginFailures(email, ip) {
+  try {
+    db.prepare('DELETE FROM login_attempts WHERE email = ? OR ip = ?').run(email, ip);
+  } catch (e) { /* abaikan */ }
 }
 
 // MIME types map
@@ -116,21 +159,40 @@ async function handleApiRequest(req, res, parsedUrl) {
   // 1. AUTHENTICATION ENDPOINTS
   if (pathname === '/api/auth/login' && method === 'POST') {
     const body = await parseBody(req);
-    const { email, password } = body;
+    const email = String(body.email || '').trim().toLowerCase();
+    const password = body.password;
+    const ip = String(
+      req.headers['cf-connecting-ip'] ||
+      (req.headers['x-forwarded-for'] || '').split(',')[0] ||
+      req.socket.remoteAddress ||
+      'unknown'
+    ).trim();
 
     if (!email || !password) {
       return sendJSON(res, 400, { error: 'Email dan kata sandi wajib diisi.' });
     }
 
-    const user = db.prepare('SELECT * FROM admin_users WHERE email = ?').get(email);
+    // Proteksi brute force: maksimal 5 kali gagal per email+IP atau 10 per IP dalam 15 menit.
+    if (isLoginLocked(email, ip)) {
+      return sendJSON(res, 429, {
+        error: `Terlalu banyak percobaan login gagal. Coba lagi dalam ${LOGIN_WINDOW_MINUTES} menit.`
+      });
+    }
+
+    const user = db.prepare('SELECT * FROM admin_users WHERE lower(email) = ?').get(email);
     if (!user) {
+      recordLoginFailure(email, ip);
       return sendJSON(res, 401, { error: 'Email atau kata sandi tidak cocok.' });
     }
 
     const testHash = hashPassword(password, user.salt);
     if (testHash !== user.password_hash) {
+      recordLoginFailure(email, ip);
       return sendJSON(res, 401, { error: 'Email atau kata sandi tidak cocok.' });
     }
+
+    // Login sukses: bersihkan riwayat percobaan gagal.
+    clearLoginFailures(email, ip);
 
     // Create session (expires in 7 days)
     const token = crypto.randomBytes(32).toString('hex');
