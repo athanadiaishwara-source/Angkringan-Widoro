@@ -1,7 +1,7 @@
 {
   "name": "angkringan-widoro-website",
   "version": "1.0.0",
-  "description": "Website Profil Perusahaan & Venue Pernikahan Angkringan Widoro (Nguliner Neng Kebon, Klaten)",
+  "description": "Website Profil Perusahaan & Venue Pernikahan Angkringan Widoro (Nguliner Nyang Kebon, Klaten)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
